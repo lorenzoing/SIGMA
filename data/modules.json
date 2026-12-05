@@ -1,0 +1,7 @@
+[
+  {"id":"m1","title":"Primer desafío","description":"Explora datos, proporciones y razonamiento.","status":"demo","challenge":"ch-demo-01"},
+  {"id":"m2","title":"Módulo 02","description":"Contenido pendiente de validación pedagógica.","status":"planned"},
+  {"id":"m3","title":"Módulo 03","description":"Contenido pendiente de validación pedagógica.","status":"planned"},
+  {"id":"m4","title":"Módulo 04","description":"Contenido pendiente de validación pedagógica.","status":"planned"},
+  {"id":"m5","title":"Módulo 05","description":"Contenido pendiente de validación pedagógica.","status":"planned"}
+]

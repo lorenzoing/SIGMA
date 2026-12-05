@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {evaluate,summarize,validateChallenge} from '../js/core/engine.js';
+import {identify} from '../js/core/session.js';
+import {toCSV} from '../js/core/csv.js';
+const [challenge]=JSON.parse(readFileSync(new URL('../data/challenges.json',import.meta.url)));
+test('Banco de demostración válido',()=>assert.equal(validateChallenge(challenge),challenge));
+test('Selección válida, errónea y vacía',()=>{const q=challenge.questions[0];assert.equal(evaluate(q,'b').correct,true);assert.equal(evaluate(q,'a').correct,false);assert.equal(evaluate(q,null).valid,false);});
+test('Entrada numérica estricta y decimal colombiano',()=>{const q=challenge.questions[1];for(const x of ['15','15,0','15.0'])assert.equal(evaluate(q,x).correct,true);for(const x of ['','15x','1e1','Infinity','0xF'])assert.equal(evaluate(q,x).valid,false);assert.equal(evaluate(q,'14').correct,false);});
+test('Códigos: solo demostración',()=>{assert.deepEqual(identify(' demo-01 '),{code:'DEMO-01',mode:'demo'});assert.equal(identify('PILOTO-01'),null);});
+test('Resumen sin datos y acumulación',()=>{assert.equal(summarize([]).xp,0);const r={competency:'interpretacion',correct:true};const summary=summarize([{responses:[r,r,r,r,r,{...r,correct:false}]}]);assert.equal(summary.xp,50);assert.equal(summary.level,2);assert.equal(summary.competencies[0].total,6);});
+test('CSV identifica modo y neutraliza fórmulas',()=>{const csv=toCSV([{mode:'demo',studentCode:'=TEST',id:'1',moduleId:'m1',challengeId:'ch',challengeVersion:1,responses:[{questionId:'q',competency:'interpretacion',value:-2,correct:false,responseMs:10}]}]);assert.ok(csv.includes('"demo","\'=TEST"'));assert.ok(csv.includes('"-2"'));assert.equal(csv.trim().split('\r\n').length,2);});
+test('Rechaza pregunta duplicada o tolerancia negativa',()=>{assert.throws(()=>validateChallenge({...challenge,questions:[challenge.questions[0],challenge.questions[0]]}));assert.throws(()=>validateChallenge({...challenge,questions:[{...challenge.questions[1],tolerance:-1}]}));});

@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+*.csv
+*.sqlite*
+*.db
+.env*
+exports/
+results/
+.DS_Store

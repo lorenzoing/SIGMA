@@ -1,0 +1,1 @@
+{"version":"2.0.0","tasks":[{"label":"SIGMA: servidor local","type":"shell","command":"py","args":["-m","http.server","8000","--bind","127.0.0.1"],"windows":{"command":"py"},"options":{"cwd":"${workspaceFolder}"},"isBackground":true,"problemMatcher":[]} ]}

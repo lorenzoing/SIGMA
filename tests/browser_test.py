@@ -1,0 +1,42 @@
+"""Optional browser test; requires Python playwright and Chromium. Uses ephemeral local profile."""
+import os, tempfile, subprocess, sys, time, urllib.request, csv
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+root=Path(__file__).resolve().parents[1]
+port=8765
+server=subprocess.Popen([sys.executable,'-m','http.server',str(port),'--bind','127.0.0.1'],cwd=root,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+url=f'http://127.0.0.1:{port}'
+try:
+    for _ in range(40):
+        try: urllib.request.urlopen(url,timeout=.2).close(); break
+        except OSError: time.sleep(.1)
+    with sync_playwright() as p:
+        browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None,args=['--no-sandbox'])
+        ctx=browser.new_context(accept_downloads=True,viewport={'width':1280,'height':850})
+        page=ctx.new_page(); errors=[];page.on('pageerror',lambda error: errors.append(str(error)))
+        page.goto(url);page.locator('#code').fill('PILOTO-01');page.get_by_role('button',name='Comenzar').click();expect(page.locator('#login-error')).to_contain_text('Código no habilitado')
+        def login():
+            page.locator('#code').fill('DEMO-01');page.get_by_role('button',name='Comenzar').click();expect(page.locator('#route-view')).to_be_visible()
+        login();expect(page.locator('.module')).to_have_count(5)
+        if os.environ.get('SIGMA_SCREENSHOT_DIR'): page.screenshot(path=str(Path(os.environ['SIGMA_SCREENSHOT_DIR'])/'sigma-ruta.png'),full_page=True)
+        page.get_by_role('button',name='Iniciar').click();page.get_by_role('button',name='Comprobar').click();expect(page.locator('.challenge .error')).to_contain_text('Selecciona')
+        page.get_by_text('Martes',exact=True).click();page.get_by_role('button',name='Comprobar').click();expect(page.locator('.feedback')).to_contain_text('Respuesta correcta');page.get_by_role('button',name='Continuar').click()
+        page.locator('input[name=answer]').fill('abc');page.get_by_role('button',name='Comprobar').click();expect(page.locator('.challenge .error')).to_be_visible();page.locator('input[name=answer]').fill('14');page.get_by_role('button',name='Comprobar').click();expect(page.locator('.feedback')).to_contain_text('Revisa');
+        if os.environ.get('SIGMA_SCREENSHOT_DIR'): page.screenshot(path=str(Path(os.environ['SIGMA_SCREENSHOT_DIR'])/'sigma-reto.png'),full_page=True)
+        page.get_by_role('button',name='Continuar').click();page.get_by_text('Las proporciones son iguales:',exact=False).click();page.get_by_role('button',name='Comprobar').click();page.get_by_role('button',name='Finalizar y guardar').click();expect(page.get_by_text('¡Reto completado!')).to_be_visible();expect(page.locator('#challenge-body')).to_contain_text('2 de 3 aciertos')
+        page.reload();login();expect(page.locator('#stats')).to_contain_text('20');page.get_by_role('button',name='Mi progreso').click();expect(page.locator('#progress-body')).to_contain_text('0 de 1 aciertos');
+        with page.expect_download() as download: page.get_by_role('button',name='Exportar mis intentos CSV').click()
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'result.csv';download.value.save_as(path)
+            with path.open(encoding='utf-8-sig',newline='') as f: rows=list(csv.DictReader(f))
+            assert len(rows)==3 and {r['mode'] for r in rows}=={'demo'} and sum(int(r['correct']) for r in rows)==2
+        assert page.evaluate("async () => (await indexedDB.databases()).map(d=>d.name)")==['sigma-demo-v1']
+        page.get_by_role('button',name='Mi ruta').click();page.get_by_role('button',name='Repetir').click();page.once('dialog',lambda d:d.accept());page.get_by_role('button',name='Volver a mi ruta').click();expect(page.locator('#stats')).to_contain_text('20')
+        for width in [360,768,1280]:
+            page.set_viewport_size({'width':width,'height':800});assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),f'Overflow at {width}'
+        page.set_viewport_size({'width':390,'height':844});
+        if os.environ.get('SIGMA_SCREENSHOT_DIR'): page.screenshot(path=str(Path(os.environ['SIGMA_SCREENSHOT_DIR'])/'sigma-movil.png'),full_page=True)
+        assert not errors,errors
+        browser.close()
+    print('PASS: acceso, ruta, ambos tipos de pregunta, validación, feedback, guardado, recarga, CSV, aislamiento demo, abandono, responsive, sin errores JS.')
+finally: server.terminate();server.wait()
