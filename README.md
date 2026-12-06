@@ -1,4 +1,4 @@
-# SIGMA · v0.1.0
+# SIGMA · v0.2.0
 
 Prototipo educativo de matemáticas para educación media. Desarrollo técnico PILG; dirección académica TILG, trabajo de grado UDES.
 
@@ -11,10 +11,10 @@ Prototipo educativo de matemáticas para educación media. Desarrollo técnico P
 3. Comprobar el repositorio con `git status` y `git log --oneline -1`.
 4. Si Python está instalado, iniciar `py -m http.server 8000 --bind 127.0.0.1`. Alternativamente, usar la extensión Live Server de VS Code, abrir `index.html` con ella y utilizar siempre la misma URL/puerto.
 5. Abrir `http://127.0.0.1:8000` en Chrome o Edge (o la URL de Live Server). No abrir mediante doble clic (`file://`).
-6. Introducir `DEMO-01`, completar el reto, volver a la ruta, consultar Mi progreso y exportar CSV.
+6. Introducir `DEMO-01:CONTRASEÑA`, sustituyendo `CONTRASEÑA` por la contraseña asignada en Supabase a `demo01@sigma.example`. Al abrir la ruta, se puede completar el reto, consultar Mi progreso y exportar CSV.
 7. Detener servidor con Ctrl+C.
 
-No se requiere npm install ni conexión a internet para ejecutar la app. Python es solo un servidor estático opcional; Node.js 22+ es opcional para pruebas. En equipos Windows sin Python se puede usar Live Server.
+La app se sirve como archivos estáticos y requiere conexión a internet para cargar el cliente y verificar la sesión con Supabase. Python es un servidor estático opcional y Node.js 22.15+ permite ejecutar las pruebas. En equipos Windows sin Python se puede usar Live Server.
 
 ## Estructura
 
@@ -22,8 +22,11 @@ No se requiere npm install ni conexión a internet para ejecutar la app. Python 
 - `css/styles.css`: diseño responsive e identidad visual provisional.
 - `js/app.js`: controlador de vistas y ciclo del reto.
 - `js/core/engine.js`: validación de banco, evaluación y resumen.
-- `js/core/storage.js`: IndexedDB, transacciones, separación de modos.
-- `js/core/session.js`: validación de códigos (solo demo por ahora).
+- `js/core/storage.js`: IndexedDB, transacciones y separación por modo y cuenta.
+- `js/core/sync.js`: envío con UUID, recuperación desde Supabase y reintentos.
+- `js/core/session.js`: normalización del código de demostración.
+- `js/core/auth.js`: autenticación, verificación del perfil activo, recuperación y cierre de sesión.
+- `js/core/supabase-client.js`, `js/core/supabase-config.js`: cliente web y configuración pública.
 - `js/core/csv.js`: exportación de respuestas por pregunta.
 - `js/ui/dom.js`: helpers de interfaz.
 - `data/modules.json`, `data/challenges.json`: contenidos separados de la lógica.
@@ -33,24 +36,16 @@ No se requiere npm install ni conexión a internet para ejecutar la app. Python 
 
 ## Pruebas
 
-`npm test` (Node.js instalado): siete casos unitarios sin dependencias.
+`npm test` ejecuta los 37 casos automatizados de acceso, almacenamiento, sincronización, cliente Supabase y motor del reto, sin dependencias instaladas.
 
-Prueba integral opcional, solo para desarrollo: `py -m pip install playwright`, `py -m playwright install chromium`, `py tests/browser_test.py`. Utiliza un navegador temporal y datos de demostración. No requiere las dependencias para usar SIGMA. Consulte `docs/PRUEBAS.md` para pruebas manuales y estado real de verificación.
+La prueba integral opcional `py tests/browser_test.py` requiere Playwright con Chromium, conexión a Supabase y la contraseña de demostración en la variable de entorno `SIGMA_DEMO_PASSWORD`. Usa un perfil temporal y bloquea las solicitudes a la tabla de intentos para comprobar el respaldo local. El [registro de pruebas](docs/PRUEBAS.md) documenta la verificación manual del investigador con una misma cuenta de demostración y las pruebas de seguridad entre cuentas que siguen pendientes.
 
-## Versionamiento
+## Publicación en GitHub Pages
 
-El ZIP incluye un repositorio Git local con un commit inicial y la etiqueta `v0.1.0`. No se creó ni conectó un repositorio remoto. Para continuar:
+La etiqueta `v0.2.0` identifica la versión. En **Settings → Pages**, la fuente prevista es **Deploy from a branch**, rama `main` y carpeta `/(root)`. El sitio se sirve como archivos estáticos con rutas relativas y `.nojekyll`. [Configuración de la fuente de publicación en GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
-```powershell
-git status
-git switch -c feature/etapa-02
-# editar archivos y ejecutar pruebas
-git add .
-git commit -m "feat: preparar etapa 02"
-```
-
-Para publicar más adelante, crear un repositorio GitHub propio, configurar su URL con `git remote add origin <URL>` y revisar los archivos versionados antes de subirlos. GitHub Pages puede servir los archivos estáticos desde la raíz de main. No subir CSV, capturas con respuestas, perfiles de navegador ni códigos asociados a identidades. `.gitignore` es una protección auxiliar, no una garantía.
+El navegador carga `@supabase/supabase-js` 2.119.2 desde jsDelivr. `js/core/supabase-config.js` contiene la URL del proyecto y su clave publicable. Las contraseñas se gestionan en Supabase. Las exportaciones, perfiles de navegador, claves privadas y datos de estudiantes quedan fuera del repositorio público.
 
 ## Límites de la etapa
 
-Acceso local por código, no autenticación segura; cualquier persona con acceso al navegador puede inspeccionar los datos. Las respuestas correctas son visibles en el JSON, por tanto esta versión no es apropiada para evaluación supervisada de alto impacto. IndexedDB se aísla por origen, navegador y perfil: cambiar URL, puerto, equipo o perfil no traslada datos. No usar incógnito, no borrar datos del sitio; exportar después de cada sesión real cuando se habilite el piloto. No existe sincronización. Los intentos incompletos no se guardan en esta etapa; el usuario debe finalizar y guardar. La intervención necesita checkpoint por respuesta y procedimiento de respaldo antes del uso real.
+Solo se habilita la cuenta de demostración. Supabase es la fuente principal de resultados. IndexedDB conserva el respaldo y los envíos pendientes por origen, navegador y cuenta. Una sesión ya abierta permite terminar el reto al perder la conexión. El envío se reanuda cuando SIGMA está abierto con la misma cuenta y se recupera la conexión. Los intentos anteriores de `sigma-demo-v1` quedan en su base original. Los intentos incompletos se descartan. Las respuestas correctas son visibles en el JSON, por lo que esta versión se destina a práctica autónoma.

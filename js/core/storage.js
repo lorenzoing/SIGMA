@@ -1,17 +1,77 @@
-// Separate databases prevent mixing demonstration and future pilot records.
-const DB_NAMES={demo:'sigma-demo-v1',pilot:'sigma-pilot-v1'};
-export function openDB(mode) {
+function databaseName(mode, userId) {
+  if (!['demo', 'pilot'].includes(mode)) throw new Error('Modo inválido');
+  if (typeof userId !== 'string' || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(userId)) {
+    throw new Error('Identificador de cuenta inválido');
+  }
+  return `sigma-${mode}-auth-v1-${userId.toLowerCase()}`;
+}
+
+function checkAccount(db, mode, userId) {
+  if (db.name !== databaseName(mode, userId)) throw new Error('Base local de otra cuenta');
+}
+
+// Separate databases isolate authenticated accounts from legacy attempts and other modes.
+export function openDB(mode, userId) {
   return new Promise((resolve,reject)=>{
-    if(!Object.hasOwn(DB_NAMES,mode)) return reject(new Error('Modo inválido'));
+    const name = databaseName(mode, userId);
     if(!globalThis.indexedDB) return reject(new Error('IndexedDB no está disponible.'));
-    const req=indexedDB.open(DB_NAMES[mode],1);
+    const req=indexedDB.open(name,1);
+    let blocked=false;
     req.onupgradeneeded=()=>{const store=req.result.createObjectStore('attempts',{keyPath:'id'});store.createIndex('studentCode','studentCode');};
-    req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(new Error('Cierra otras pestañas de SIGMA.'));
+    req.onsuccess=()=>{if(blocked)req.result.close();else resolve(req.result);};
+    req.onerror=()=>reject(req.error);
+    req.onblocked=()=>{blocked=true;reject(new Error('Cierra otras pestañas de SIGMA.'));};
   });
 }
-export function saveAttempt(db,attempt) {
-  return new Promise((resolve,reject)=>{const tx=db.transaction('attempts','readwrite');tx.objectStore('attempts').add(attempt);tx.oncomplete=()=>resolve(attempt);tx.onabort=()=>reject(tx.error??new Error('No se guardó el intento'));tx.onerror=()=>reject(tx.error);});
+function writeAttempts(db, write) {
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction('attempts', 'readwrite');
+    transaction.oncomplete = () => resolve();
+    transaction.onabort = () => reject(transaction.error ?? new Error('No se guardaron los intentos'));
+    try {
+      write(transaction.objectStore('attempts'));
+    } catch (error) {
+      transaction.abort();
+      reject(error);
+    }
+  });
 }
-export function getAttempts(db,studentCode) {
-  return new Promise((resolve,reject)=>{const req=db.transaction('attempts','readonly').objectStore('attempts').index('studentCode').getAll(studentCode);req.onsuccess=()=>resolve(req.result.sort((a,b)=>a.startedAt.localeCompare(b.startedAt)));req.onerror=()=>reject(req.error);});
+
+export async function saveAttempt(db, attempt) {
+  checkAccount(db, attempt.mode, attempt.studentId);
+  const pending = { ...attempt, syncStatus: 'pending' };
+  await writeAttempts(db, store => store.add(pending));
+  return pending;
+}
+
+export function cacheRemoteAttempts(db, attempts) {
+  if (!attempts.length) return Promise.resolve();
+  for (const attempt of attempts) checkAccount(db, attempt.mode, attempt.studentId);
+  return writeAttempts(db, store => {
+    for (const attempt of attempts) store.put(attempt);
+  });
+}
+
+export function markAttemptSyncError(db, id) {
+  return writeAttempts(db, store => {
+    const request = store.get(id);
+    request.onsuccess = () => {
+      const attempt = request.result;
+      // Another tab may have confirmed the same attempt while this request failed.
+      if (attempt && attempt.syncStatus !== 'synced') store.put({ ...attempt, syncStatus: 'error' });
+    };
+  });
+}
+
+export function getAttempts(db, student) {
+  return new Promise((resolve, reject) => {
+    checkAccount(db, student.mode, student.id);
+    const request = db.transaction('attempts', 'readonly').objectStore('attempts')
+      .index('studentCode').getAll(student.code);
+    request.onsuccess = () => resolve(request.result
+      .filter(attempt => attempt.mode === student.mode && (!attempt.studentId || attempt.studentId === student.id))
+      .map(attempt => ({ ...attempt, syncStatus: attempt.syncStatus ?? 'pending' }))
+      .sort((a, b) => a.startedAt.localeCompare(b.startedAt) || a.id.localeCompare(b.id)));
+    request.onerror = () => reject(request.error);
+  });
 }
