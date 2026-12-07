@@ -1,6 +1,19 @@
-# Verificación v0.2.0
+# Verificación de SIGMA
 
-## Verificación manual del investigador
+## Catálogo de autorización v0.3.0
+
+Usa una instancia local desechable de Supabase con `auth.users` y los roles estándar. Desde la raíz del repositorio, aplica la migración y ejecuta la prueba con `psql`. Los comandos usan el puerto habitual del entorno local. Ajusta el puerto si la instancia local usa otro.
+
+```powershell
+psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/20261206000100_create_authorization_catalog.sql
+psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -f supabase/tests/authorization_catalog.sql
+```
+
+La prueba valida los cinco roles iniciales, el catálogo sin permisos ni asignaciones iniciales, RLS, la pertenencia de una cuenta a varios roles, las restricciones de unicidad e integridad y la denegación de acceso directo a clientes. Las cuentas sintéticas se crean dentro de la transacción de prueba y se descartan al terminar. La autorización contextual y las políticas de las tablas de estudiantes e intentos requieren verificaciones separadas.
+
+La migración y la prueba SQL pasaron en PostgreSQL 17.5 en memoria con un esquema Auth simulado. Los 37 casos de `npm test` también pasaron. Queda pendiente reproducir la prueba SQL en una instancia local completa de Supabase.
+
+## Verificación manual del investigador para v0.2.0
 
 Resultados informados por el investigador para la misma cuenta de demostración.
 
@@ -23,8 +36,8 @@ La seguridad entre cuentas diferentes sigue pendiente de una prueba con dos cuen
 ## Comprobación de acceso
 
 1. Sirve la carpeta por HTTP local o HTTPS y abre SIGMA en un navegador con conexión a Supabase.
-2. Envía solo `DEMO-01` y confirma que el formulario sigue visible y pide el formato completo.
-3. Introduce `DEMO-01:CONTRASEÑA` con la contraseña creada manualmente. Confirma que aparece la ruta y recarga la página para comprobar que se recupera la sesión.
+2. Introduce solo `DEMO-01` y confirma que el navegador pide completar el campo de contraseña.
+3. Completa ambos campos y comprueba el botón para mostrar y ocultar la contraseña. Confirma que aparece la ruta y recarga la página para comprobar que se recupera la sesión.
 4. Pulsa **Salir** y recarga. El formulario debe seguir visible. Vuelve a entrar y comprueba que los intentos autenticados anteriores siguen disponibles.
 5. En DevTools, revisa que los intentos nuevos se guardan en `sigma-demo-auth-v1-<UUID>`. Si ya existía `sigma-demo-v1`, sus intentos deben seguir en la base original y quedar fuera del progreso autenticado.
 
@@ -60,3 +73,27 @@ La seguridad entre cuentas diferentes sigue pendiente de una prueba con dos cuen
 - [ ] Inspeccionar en DevTools la base `sigma-demo-auth-v1-<UUID>`.
 
 No aprobar esta etapa como lista para piloto hasta completar estas comprobaciones y las de la siguiente etapa.
+
+## Incremento administrativo v0.3.0
+
+- La regresión de acceso incluye los campos separados, el cambio de contraseña de la cuenta abierta, la restauración de AAL2 y la generación local del QR TOTP.
+- En PostgreSQL 17.5 embebido pasaron las suites con datos sintéticos. La suite administrativa cubre AAL1, retirada del último TOTP, bloqueo de desactivación del último administrador, bloqueo académico durante el cambio de contraseña, rechazo de rotaciones atrasadas y repetidas, rechazo de sesiones anteriores y recuperación de intentos por una sesión nueva. También se probó el bootstrap de ADMIN-01 con un UUID sintético y un factor simulado.
+- El investigador reportó 28 pruebas reales de aislamiento aprobadas antes de las migraciones 00400 y 00500. Para el cierre confirmó el panel, MFA, la gestión de usuarios y roles y el acceso estudiantil.
+- La prueba concurrente pasó en Docker Desktop con PostgreSQL 17.12 y perfiles sintéticos. Se observó el bloqueo entre dos conexiones mediante `pg_blocking_pids`. Tras confirmar la primera, la segunda recibió `23514` y quedó un superadministrador efectivo. El [procedimiento de verificación](administracion-v0.3.0.md#verificar-el-incremento) permite repetir la prueba.
+
+Para reproducir las suites SQL con `psql`, usa un servidor PostgreSQL 17 desechable vacío, con una cuenta de prueba autorizada a crear roles. Los archivos se ejecutan en una sola conexión porque los fixtures crean tablas temporales. Guarda la cadena de conexión de prueba mediante el mecanismo local de `psql`.
+
+```powershell
+psql -X -v ON_ERROR_STOP=1 -d sigma_admin_test `
+  -f supabase/tests/fixtures/student_owned_rls_baseline.sql `
+  -f supabase/tests/fixtures/identity_baseline.sql `
+  -f supabase/migrations/20261206000100_create_authorization_catalog.sql `
+  -f supabase/migrations/20261206000200_harden_student_owned_rls.sql `
+  -f supabase/migrations/20261206000300_identity_and_contextual_authorization.sql `
+  -f supabase/tests/student_owned_rls.sql `
+  -f supabase/tests/identity_contextual_authorization.sql `
+  -f supabase/tests/fixtures/administration_baseline.sql `
+  -f supabase/migrations/20261206000400_administration.sql `
+  -f supabase/migrations/20261206000500_auth_operations.sql `
+  -f supabase/tests/administration.sql
+```

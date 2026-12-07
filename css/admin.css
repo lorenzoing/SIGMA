@@ -1,0 +1,30 @@
+.account-tools { display: flex; flex-wrap: wrap; gap: .5rem; padding-block: .75rem 0; }
+.admin-layout { display: grid; gap: 1rem; }
+.admin-sidebar, .admin-workspace { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 1rem; padding: 1rem; }
+.admin-sidebar { background: var(--navy); color: white; }
+.admin-sidebar h1 { margin-block: 0 .5rem; font-size: 1.4rem; }
+.admin-sidebar nav { display: flex; flex-wrap: wrap; gap: .35rem; margin-block: .75rem; }
+.admin-sidebar .nav, .admin-sidebar .ghost { color: white; background: transparent; border: 1px solid #8997bf; }
+.admin-sidebar [aria-current=page] { color: var(--navy); background: #fff; }
+.admin-workspace h2 { margin-block: 0 1rem; }
+#admin-notice:not(:empty) { padding: .65rem; background: var(--mint); border-radius: .5rem; }
+.admin-form { display: grid; gap: .6rem; margin-block: .75rem; padding: .75rem; background: var(--bg); border: 1px solid var(--line); border-radius: .65rem; }
+.admin-form h3 { margin: 0; font-size: 1rem; }
+.admin-form label, .admin-form input, .admin-form select { display: block; }
+.admin-form input, .admin-form select { width: 100%; margin-top: .25rem; padding: .55rem; border: 1px solid var(--muted); border-radius: .4rem; background: #fff; color: var(--ink); font: inherit; }
+.admin-form button { justify-self: start; }
+.admin-item { border-block-end: 1px solid var(--line); padding-block: .65rem; overflow-wrap: anywhere; }
+.admin-item summary { cursor: pointer; font-weight: 650; }
+.admin-permission { display: flex; align-items: center; gap: .6rem; padding: .25rem; min-height: 32px; }
+.admin-item pre { white-space: pre-wrap; }
+.admin-workspace :is(button,select,input,summary):focus-visible { outline: 3px solid #d18a00; outline-offset: 2px; }
+@media (min-width: 760px) {
+    .admin-layout { grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr); }
+    .admin-sidebar { align-self: start; }
+    .admin-sidebar nav { display: grid; }
+    .admin-sidebar .nav { text-align: start; }
+    .admin-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .admin-form h3 { grid-column: 1 / -1; }
+}
+.password-toggle { margin-top: .5rem; }
+.totp-qr { display: block; max-width: 100%; height: auto; }

@@ -3,7 +3,7 @@
 ## Decisiones
 
 - HTML semántico, CSS sin frameworks y módulos ES. GitHub Pages sirve los archivos estáticos desde la raíz con rutas relativas. El navegador carga `@supabase/supabase-js` 2.119.2 desde jsDelivr y usa la URL del proyecto y una clave publicable.
-- La aplicación estática usa Supabase Auth para iniciar sesión con la cuenta de demostración existente. La recuperación valida al usuario con Auth y el acceso requiere un perfil activo en `public.students` cuyo `id` coincide con el UUID autenticado, con código `DEMO-01` y modo `demo`.
+- El incremento local v0.3.0 usa Supabase Auth para el acceso individual. `public.profiles` conserva el UUID de Auth y `public.students` conserva el perfil académico con el mismo UUID. La ruta académica requiere perfil académico activo y permisos propios vigentes. La administración exige permisos globales vigentes y TOTP.
 - IndexedDB abre `sigma-demo-auth-v1-<UUID>` para la cuenta autenticada. La base anterior `sigma-demo-v1` conserva sus intentos. Cada base tiene un almacén `attempts` con clave `id` e índice `studentCode`.
 - Un intento completo se escribe en una transacción; el mensaje de éxito solo aparece después de `oncomplete`. Una escritura fallida permite reintentar. No se persisten abandonos.
 - Supabase es la fuente principal. El intento queda pendiente tras el guardado en IndexedDB. `sync.js` lo envía con el UUID generado al iniciar el reto y confirma su existencia bajo la sesión de la cuenta. La tabla requiere un `id` único para resolver reenvíos y un valor predeterminado de `created_at` si la columna es obligatoria.
@@ -14,7 +14,7 @@
 
 ## Flujo
 
-`index.html` → `app.js` → `auth.js` (Supabase Auth y perfil activo) → carga JSON → `engine.js` → `storage.js` ↔ `sync.js` (Supabase) → resumen y `csv.js`.
+`index.html` → `app.js` → `identity.js` → Supabase Auth y RPC de sesión. La ruta académica carga el banco, `engine.js`, `storage.js`, `sync.js` y `csv.js`. La interfaz administrativa se carga después de autenticar y usa RPC autorizadas y Edge Functions para el alta y el restablecimiento en Auth.
 
 ## Modelo de datos
 
@@ -31,7 +31,7 @@ Las tres competencias se identifican mediante `interpretacion`, `formulacion`, `
 
 ## Acceso a datos
 
-El cliente consulta `public.students` por el UUID autenticado y sincroniza `public.attempts` con el token de sesión de esa cuenta. Las políticas RLS de Supabase controlan el acceso en el servidor. El aislamiento de IndexedDB por cuenta separa el respaldo local de la aplicación. La verificación manual de v0.2.0 cubrió dos navegadores con la misma cuenta demo. La validación de seguridad entre cuentas distintas sigue pendiente.
+Las políticas RLS autorizan el acceso académico en el servidor. El cliente sincroniza `public.attempts` con el token de la cuenta verificada y conserva el respaldo aislado por cuenta. La administración consulta el catálogo privado mediante RPC autorizadas en cada solicitud. El bloqueo de las mutaciones de autorización y su auditoría forman parte de la misma transacción. El estado de las verificaciones y el procedimiento de despliegue están en la [guía de administración](administracion-v0.3.0.md).
 
 ## Siguientes componentes
 

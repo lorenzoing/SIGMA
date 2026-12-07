@@ -6,4 +6,5 @@ __pycache__/
 .env*
 exports/
 results/
+supabase/.temp/
 .DS_Store
