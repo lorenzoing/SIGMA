@@ -8,6 +8,10 @@ export function hasPermission(identity, code, scope = 'global') {
     return identity?.permissions.some(permission => permission.code === code && permission.scope === scope) ?? false;
 }
 
+export function hasAdministrativeSession(identity) {
+    return identity?.admin_access === 'authorized';
+}
+
 export async function invokeAuthFunction(name, payload, token) {
     const headers = { apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json' };
     if (token) headers.Authorization = `Bearer ${token}`;
@@ -75,12 +79,33 @@ export async function restoreSession() {
 export async function adminAction(action, payload = {}) {
     const { data, error } = await supabase.rpc('sigma_admin', { p_action: action, p_data: payload });
     if (error) {
-        const message = error.code === '42501' ? 'Se requiere MFA y permiso vigente para esta operación.'
+        const message = error.code === '42501' ? 'Se requiere una sesión administrativa autorizada y permiso vigente.'
             : error.code === '23514' ? 'La operación viola una condición de seguridad o integridad.'
             : error.code === '23505' ? 'El código o la asignación ya existe.' : 'La operación no pudo completarse. Verifica los datos.';
         throw new AccessError(message);
     }
     return data;
+}
+
+export async function adminReportPage(accountId, payload, signal) {
+    signal?.throwIfAborted();
+    const { data, error: sessionError } = await supabase.auth.getSession();
+    const session = data?.session;
+    signal?.throwIfAborted();
+    if (sessionError || session?.user.id !== accountId) throw new AccessError('La cuenta de la sesión cambió. Vuelve a abrir Resultados.');
+    const timeout = AbortSignal.timeout(20000);
+    const { data: page, error, status } = await supabase.rpc('sigma_report_page', payload)
+        .setHeader('Authorization', `Bearer ${session.access_token}`)
+        .abortSignal(signal ? AbortSignal.any([signal, timeout]) : timeout).retry(false);
+    signal?.throwIfAborted();
+    if (error) {
+        const message = error.code === '42501' || status === 401 || status === 403
+            ? 'Se requiere una sesión administrativa válida y permiso vigente.'
+            : !status || timeout.aborted ? 'Se interrumpió la conexión. Vuelve a intentar.'
+            : 'No se pudo consultar el reporte académico.';
+        throw new AccessError(message);
+    }
+    return page;
 }
 
 export async function adminAuth(payload) {

@@ -1,0 +1,54 @@
+/* Appearance tokens are independent of the selected route scenario. */
+:root {
+  --theme-accent: #7544df;
+  --theme-option: #f5f1fc;
+  --theme-focus: #7544df;
+}
+:root[data-color-mode="dark"] {
+  color-scheme: dark;
+  --bg: #171421;
+  --white: #211d30;
+  --ink: #f6f1ff;
+  --muted: #c0b6d4;
+  --line: #3f3653;
+  --primary: #7950ce;
+  --primary-hover: #d0b9ff;
+  --lavender: #382a54;
+  --mint: #203e36;
+  --teal: #76dfc0;
+  --red: #ff9ab0;
+  --shadow: 0 12px 36px #0003;
+  --theme-accent: #c2a5ff;
+  --theme-option: #2c263e;
+  --theme-focus: #e4c6ff;
+}
+:root[data-color-mode="dark"] :focus-visible { outline-color: var(--theme-focus); }
+:root[data-color-mode="dark"] :is(.panel,.sidebar,.stat,.module-card,.module-info,.app-messages-panel,.admin-workspace),
+:root[data-color-mode="dark"] input:not([type=radio],[type=checkbox]),
+:root[data-color-mode="dark"] select,
+:root[data-color-mode="dark"] body.student-active .learning-context .side-note,
+:root[data-color-mode="dark"] #app .module-popover,
+:root[data-color-mode="dark"] .route-map-controls button {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--line);
+}
+:root[data-color-mode="dark"] .primary { background: #7544c9; color: #fff; }
+:root[data-color-mode="dark"] .primary:hover:not(:disabled) { background: #8656d8; }
+:root[data-color-mode="dark"] .secondary:hover:not(:disabled) { background: #493963; }
+:root[data-color-mode="dark"] :is(.eyebrow,.pill) { color: #e0d0ff; }
+:root[data-color-mode="dark"] .pill.is-locked { background: #393149; color: #d5cde2; }
+:root[data-color-mode="dark"] .feedback.incorrect { background: #47341d; border-color: #977540; }
+:root[data-color-mode="dark"] body.student-active .workspace #global-error:not(:empty) { background: #452632; border-color: #925368; }
+:root[data-color-mode="dark"] body.student-active :is(.challenge-progress-row,.challenge-footer) { background: var(--white); }
+:root[data-color-mode="dark"] body.student-active #mobile-navigation:not([hidden]) { background: var(--white); }
+:root[data-color-mode="dark"] .mobile-nav-item { color: var(--muted); }
+:root[data-color-mode="dark"] .mobile-nav-item.active { color: var(--primary-hover); background: var(--lavender); }
+:root[data-color-mode="dark"] .stat:nth-child(2) .stat-icon { color: #ffd47b; }
+:root[data-color-mode="dark"] .stat:nth-child(4) .stat-icon { color: #ffc9ae; }
+:root[data-color-mode="dark"] #app .module-popover .module-state { color: #c2a5ff; }
+:root[data-color-mode="dark"] #app .route-level.completed .module-popover .module-state { color: var(--teal); }
+:root[data-color-mode="dark"] #admin-notice:not(:empty) { color: var(--ink); }
+:root[data-color-mode="dark"] .admin-sidebar .nav[aria-current=page] { background: #fff; color: #251945; }
+:root[data-color-mode="dark"] body.student-active #compact-metrics .stat-label { background: #f6f1ff; color: #251945; }
+:root[data-color-mode="dark"] body.student-active .sync-indicator[data-state="offline"] { color: #765007; }

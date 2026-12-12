@@ -1,0 +1,872 @@
+/* SIGMA App Shell v1 — stable layout contract. Content modules may style their slots, not the shell. */
+:root {
+  --shell-header-height: 4.25rem;
+  --shell-gutter: clamp(.8rem, 1.8vw, 1.5rem);
+  --shell-sidebar-width: 13.25rem;
+  --shell-context-width: 14.5rem;
+  --shell-region-gap: clamp(.8rem, 1.5vw, 1.25rem);
+}
+
+html { height: 100%; overflow: hidden; }
+body.login-active, body.student-active, body.admin-active { height: 100vh; }
+body.login-active, body.admin-active, body.student-active { height: 100dvh; }
+
+/* Login is a viewport-fitted composition: no document or footer scrolling. */
+body.login-active {
+  display: grid;
+  grid-template-rows: var(--shell-header-height) minmax(0, 1fr);
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+body.login-active .app-topbar { position: relative; inset: auto; height: var(--shell-header-height); min-height: var(--shell-header-height); }
+body.login-active main { grid-row: 2; min-height: 0; height: 100%; overflow: hidden; }
+body.login-active #login.login {
+  width: min(100%, 88rem);
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  margin-inline: auto;
+  padding: clamp(1rem, 2.5vw, 2.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(20rem, .92fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(1rem, 2vw, 2rem);
+  overflow: hidden;
+}
+body.login-active #login .intro,
+body.login-active #login .login-panel { min-height: 0; height: 100%; }
+body.login-active #login .intro { justify-content: center; }
+body.login-active #login .login-panel { overflow-y: auto; align-content: safe center; }
+body.login-active footer { display: none; }
+
+/* Authenticated learning app: header and three regions fit exactly in the viewport. */
+body.student-active {
+  display: grid;
+  grid-template-rows: var(--shell-header-height) minmax(0, 1fr);
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+body.student-active .app-topbar {
+  grid-row: 1;
+  position: relative;
+  inset: auto;
+  height: var(--shell-header-height);
+  min-height: var(--shell-header-height);
+}
+body.student-active main {
+  grid-row: 2;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  flex: none;
+}
+body.student-active footer { display: none; }
+body.student-active #app.app-layout {
+  display: grid;
+  grid-template-columns: minmax(11.5rem, var(--shell-sidebar-width)) minmax(0, 1fr) minmax(12rem, var(--shell-context-width));
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--shell-region-gap);
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: var(--shell-gutter);
+  overflow: hidden;
+}
+body.student-active .sidebar {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  position: relative;
+  inset: auto;
+  overflow: auto;
+  padding: .55rem;
+  border-radius: 1.1rem;
+}
+body.student-active .sidebar nav { display: grid; grid-template-columns: 1fr; gap: .35rem; }
+body.student-active .sidebar .nav { justify-content: flex-start; min-height: 3rem; padding: .7rem .85rem; }
+body.student-active .workspace {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+body.student-active .learning-context {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 0;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* learning.css scopes its four-column metric layout to #app; this stronger
+   shell selector keeps the compact context panel in a contained 2x2 grid. */
+body.student-active #app .learning-context .stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  align-content: start;
+  gap: .5rem;
+  margin: 0;
+}
+body.student-active .learning-context .stat {
+  min-width: 0;
+  min-height: 4.4rem;
+  padding: .65rem;
+  border-radius: .95rem;
+}
+body.student-active .learning-context .stat-summary {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 3rem;
+  cursor: pointer;
+  list-style: none;
+}
+body.student-active .learning-context .stat-summary::-webkit-details-marker { display: none; }
+body.student-active .learning-context .stat-summary::marker { content: ''; }
+body.student-active .learning-context .stat-icon { flex: none; width: 1.55rem; height: 1.55rem; margin: 0; background: transparent; }
+body.student-active .learning-context .stat-icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+body.student-active .learning-context .stat strong { font-size: 1.35rem; line-height: 1; }
+body.student-active .learning-context .stat-label {
+  display: none;
+  padding-top: .4rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 750;
+}
+body.student-active .learning-context .stat:hover .stat-label,
+body.student-active .learning-context .stat:focus-within .stat-label,
+body.student-active .learning-context .stat[open] .stat-label { display: block; }
+body.student-active .learning-context .side-note {
+  display: block;
+  margin-top: auto;
+  padding: .9rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff;
+  font-size: .82rem;
+}
+body.student-active .learning-context .side-note p { margin: .35rem 0 0; font-size: .78rem; }
+body.student-active .workspace #global-error:not(:empty) {
+  position: absolute;
+  inset-block-start: .35rem;
+  inset-inline: 1rem;
+  z-index: 20;
+  padding: .7rem .9rem;
+  border: 1px solid #f0c4b6;
+  border-radius: .8rem;
+  background: #fff5f1;
+  box-shadow: 0 5px 18px #241b3a14;
+}
+
+/* Route slot: a compact heading, then the only scrollable map region. */
+body.student-active #route-view.route-screen {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: .55rem;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+body.student-active .route-overview { min-width: 0; }
+body.student-active .route-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  min-height: 2.5rem;
+  padding-inline: .15rem;
+}
+body.student-active .route-topline h1 { margin: 0; font-size: clamp(1.25rem, 2vw, 1.65rem); }
+body.student-active .route-progress {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-width: 0;
+  color: var(--muted);
+  font-size: .76rem;
+  font-weight: 800;
+}
+body.student-active .route-progress .meter { width: clamp(4.5rem, 12vw, 9rem); height: .45rem; margin: 0; }
+body.student-active .route-map { display: grid; grid-template-rows: minmax(0, 1fr); min-width: 0; min-height: 0; overflow: hidden; }
+body.student-active .route-map-scroll {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: .3rem .45rem 1rem .1rem;
+}
+body.student-active .route-map-scroll:focus-visible { outline-offset: -3px; border-radius: .8rem; }
+
+/* Challenge slot: the challenge has its own fixed header, scrollable task, and fixed action area. */
+body.student-active.challenge-active #app.app-layout { grid-template-columns: minmax(0, 1fr); padding: 0; }
+body.student-active.challenge-active .workspace { grid-column: 1; }
+body.student-active.challenge-active .sidebar,
+body.student-active.challenge-active .learning-context { display: none; }
+body.student-active #challenge-view.challenge-screen {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: transparent;
+}
+body.student-active .challenge-progress-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(8.5rem, 14rem);
+  align-items: center;
+  gap: 1.1rem;
+  padding: .55rem clamp(.85rem, 3vw, 2rem) .8rem;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255,255,255,.92);
+}
+body.student-active .challenge-identity { display: flex; align-items: center; gap: .75rem; min-width: 0; }
+body.student-active .challenge-identity .eyebrow { flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.student-active .challenge-identity h1 { min-width: 0; margin: 0; font-size: clamp(1rem, 2vw, 1.25rem); line-height: 1.2; }
+body.student-active .challenge-progress { display: grid; grid-template-columns: auto minmax(3rem, 1fr); align-items: center; gap: .65rem; }
+body.student-active .challenge-progress .counter { white-space: nowrap; font-size: .8rem; font-variant-numeric: tabular-nums; }
+body.student-active .challenge-progress .track { margin: 0; height: .55rem; }
+body.student-active .challenge-scroll {
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: clamp(1rem, 3vh, 2rem) clamp(1rem, 5vw, 4rem);
+}
+body.student-active .challenge-canvas { display: grid; align-content: center; gap: 1.25rem; width: min(100%, 58rem); min-height: 100%; margin-inline: auto; padding-block: .3rem 1.25rem; }
+body.student-active .challenge-footer {
+  min-height: 4.5rem;
+  padding: .65rem clamp(1rem, 4vw, 2rem) calc(.65rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: rgba(255,255,255,.96);
+}
+body.student-active .challenge-footer-inner { display: flex; justify-content: flex-end; width: min(100%, 58rem); margin-inline: auto; }
+body.student-active .challenge-footer .challenge-actions { width: 100%; display: flex; justify-content: flex-end; margin: 0; }
+body.student-active .challenge-footer .primary { min-width: min(13rem, 100%); min-height: 3.2rem; }
+
+/* Progress is a separate content view with its own scroll, not part of the route map. */
+body.student-active #progress-view.progress-screen {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: .5rem .2rem 1rem;
+}
+body.student-active .progress-content {
+  width: min(100%, 58rem);
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+}
+body.student-active .progress-content > *,
+body.student-active #progress-body,
+body.student-active #progress-body .competency {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+body.student-active .progress-heading { margin-bottom: 1rem; }
+body.student-active .progress-heading .eyebrow { margin-bottom: .55rem; }
+body.admin-active {
+  --admin-sidebar-width: 15.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--shell-header-height) minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
+}
+body.admin-active main { grid-row: 2; min-width: 0; min-height: 0; width: 100%; height: 100%; overflow: hidden; }
+body.admin-active .app-topbar { grid-row: 1; min-width: 0; width: 100%; height: var(--shell-header-height); }
+body.admin-active.admin-sidebar-collapsed { --admin-sidebar-width: 4.8rem; }
+body.admin-active footer { display: none; }
+body.admin-active #account-home {
+  display: grid;
+  grid-template-columns: var(--admin-sidebar-width) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  padding: var(--shell-gutter);
+}
+body.admin-active .admin-sidebar { position: static; align-self: stretch; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+.admin-workspace { min-width: 0; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }
+.challenge-guide {
+  position: absolute;
+  z-index: 25;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: min(24rem, 100%);
+  overflow: auto;
+  background: var(--white);
+}
+
+/* Account menu and synchronization stay in the header; mobile navigation is a drawer, never a forced bottom bar. */
+.nav-toggle, .context-toggle { display: none; }
+:is(.nav-toggle,.context-toggle) svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.nav-scrim { display: none; }
+.app-topbar {
+  position: relative;
+  z-index: 100;
+  flex-wrap: nowrap;
+  min-height: var(--shell-header-height);
+  padding: .35rem max(.65rem, env(safe-area-inset-right)) .35rem max(.65rem, env(safe-area-inset-left));
+}
+.top-leading, .app-topbar #header-actions { display: flex; align-items: center; gap: .4rem; }
+.app-topbar #header-actions { flex: 0 0 auto; flex-wrap: nowrap; justify-content: flex-end; }
+.icon-button, .account-trigger, .sync-indicator {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  color: var(--ink);
+  background: var(--white);
+}
+.nav-toggle, .context-toggle { display: none; }
+.icon-button svg, .account-trigger svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.account-trigger { cursor: pointer; list-style: none; }
+.account-trigger::-webkit-details-marker { display: none; }
+.account-caret { display: none; }
+.account-menu { position: relative; }
+.account-menu-panel {
+  position: absolute;
+  inset-block-start: calc(100% + .45rem);
+  inset-inline-end: 0;
+  inline-size: min(17rem, calc(100vw - 1.3rem));
+  padding: .45rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+.account-menu-heading { display: grid; gap: .15rem; padding: .55rem .65rem; color: var(--muted); overflow-wrap: anywhere; }
+.account-code { color: var(--ink); font-weight: 750; }
+.account-menu-item { display: block; width: 100%; min-height: 44px; border: 0; border-radius: .55rem; padding: .5rem .65rem; text-align: start; color: var(--ink); background: transparent; }
+.account-menu-item:hover { background: var(--lavender); }
+.account-menu-danger, .sync-indicator[data-state="error"] { color: var(--red); }
+.sync-indicator[data-state="synced"] { color: var(--teal); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 72rem) {
+  body.student-active #app.app-layout, body.admin-active #account-home { grid-template-columns: minmax(0, 1fr); }
+  body.student-active .workspace { grid-column: 1; }
+  body.student-active .sidebar, body.admin-active .admin-sidebar, body.student-active .learning-context {
+    position: fixed;
+    z-index: 91;
+    inset-block: var(--shell-header-height) 0;
+    inset-inline-start: 0;
+    inline-size: min(18rem, 84vw);
+    height: auto;
+    overflow: auto;
+    visibility: hidden;
+    padding: .85rem .75rem calc(.85rem + env(safe-area-inset-bottom));
+  }
+  body.student-active .learning-context {
+    inset-inline: auto 0;
+    background: var(--white);
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+  body.student-active.nav-open .sidebar,
+  body.admin-active.nav-open .admin-sidebar,
+  body.student-active.context-open .learning-context { visibility: visible; }
+  .nav-toggle, .context-toggle { display: grid; }
+  .nav-scrim:not([hidden]) {
+    display: block;
+    position: fixed;
+    z-index: 90;
+    inset: var(--shell-header-height) 0 0;
+    background: #17112a70;
+  }
+}
+
+@media (max-width: 46rem) {
+  :root { --shell-header-height: 3.75rem; }
+  .top.app-topbar { padding-inline: .8rem; }
+  .brand strong { font-size: 1.05rem; }
+  .mark { width: 2.15rem; height: 2.15rem; font-size: 1.35rem; }
+  .top-leading { gap: .45rem; }
+  .header-actions { gap: .4rem; }
+  .sync-indicator { width: 2.15rem; height: 2.15rem; }
+  .account-trigger { width: 2.35rem; height: 2.35rem; }
+
+  body.login-active #login.login {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(5rem, .25fr) minmax(0, 1fr);
+    gap: .55rem;
+    padding: .65rem .8rem .8rem;
+  }
+  body.login-active #login .intro {
+    min-height: 0;
+    padding: .8rem 1rem;
+    border-radius: 1rem;
+    justify-content: center;
+  }
+  body.login-active #login .intro h1 { margin: 0; font-size: clamp(1.5rem, 7vw, 2rem); line-height: 1; }
+  body.login-active #login .intro p,
+  body.login-active #login .math-art { display: none; }
+  body.login-active #login .login-panel { padding: 1rem; border-radius: 1rem; box-shadow: none; }
+  body.login-active #login .login-panel h2 { margin-bottom: .65rem; font-size: 1.45rem; }
+  body.login-active #login .login-panel label { margin: .55rem 0 .25rem; }
+  body.login-active #login .login-panel input { min-height: 2.75rem; }
+  body.login-active #login .login-panel .primary { margin-top: .65rem; min-height: 2.9rem; }
+  body.login-active #login .password-toggle { min-height: 2rem; }
+
+  body.student-active #app.app-layout {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: .65rem .8rem .8rem;
+    overflow: hidden;
+  }
+  body.student-active .workspace { width: 100%; height: 100%; }
+  body.student-active .sidebar nav { grid-template-columns: 1fr; gap: .35rem; }
+  body.student-active .sidebar .nav { justify-content: flex-start; min-height: 3.1rem; padding: .75rem .85rem; font-size: .95rem; }
+  body.student-active .side-note { display: none; }
+  .challenge-guide { inset: auto 0 0; width: 100%; max-height: 75%; }
+
+  body.student-active #route-view.route-screen { gap: .35rem; }
+  body.student-active .route-topline { min-height: 2.25rem; gap: .5rem; }
+  body.student-active .route-topline h1 { font-size: 1.25rem; }
+  body.student-active .route-progress { gap: .4rem; font-size: .67rem; }
+  body.student-active .route-progress .meter { width: 3.5rem; height: .4rem; }
+  body.student-active .route-map-scroll { padding: .15rem .2rem 1rem 0; }
+
+  body.student-active.challenge-active #app.app-layout { padding: 0; }
+  body.student-active .challenge-progress-row { grid-template-columns: minmax(0, 1fr) auto; gap: .55rem; padding: .6rem .85rem .7rem; }
+  body.student-active .challenge-identity { align-items: flex-start; flex-direction: column; gap: .25rem; }
+  body.student-active .challenge-identity .eyebrow { max-width: 100%; font-size: .62rem; padding: .25rem .5rem; }
+  body.student-active .challenge-identity h1 { font-size: .98rem; }
+  body.student-active .challenge-progress { grid-template-columns: 1fr; justify-items: end; gap: .3rem; width: 5.8rem; }
+  body.student-active .challenge-progress .counter { font-size: .72rem; }
+  body.student-active .challenge-progress .track { width: 100%; height: .45rem; }
+  body.student-active .challenge-scroll { padding: 1.1rem .95rem; }
+  body.student-active .challenge-canvas { gap: 1rem; }
+  body.student-active .challenge-canvas .options { grid-template-columns: 1fr; gap: .65rem; }
+  body.student-active .challenge-footer { min-height: 4.25rem; padding: .55rem .85rem calc(.55rem + env(safe-area-inset-bottom)); }
+  body.student-active .challenge-footer .challenge-actions { justify-content: stretch; }
+  body.student-active .challenge-footer .primary { width: 100%; min-height: 3rem; }
+}
+
+@media (max-height: 680px) and (max-width: 46rem) {
+  body.login-active #login.login { grid-template-rows: minmax(3.8rem, .18fr) minmax(0, 1fr); padding-block: .4rem; }
+  body.login-active #login .intro { padding: .55rem .8rem; }
+  body.login-active #login .intro h1 { font-size: 1.4rem; }
+  body.login-active #login .login-panel { padding: .7rem; }
+  body.login-active #login .login-panel h2 { font-size: 1.25rem; margin-bottom: .35rem; }
+  body.login-active #login .login-panel label { margin-top: .35rem; }
+}
+
+@media (max-height: 620px) and (min-width: 46.001rem) {
+  body.login-active #login .intro h1 { font-size: clamp(2rem, 5vh, 3.5rem); }
+  body.login-active #login .math-art { height: 8rem; }
+  body.student-active .route-topline { min-height: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.student-active .sidebar { transition: none; }
+}
+
+
+/* SIGMA navigation v2: collapsed desktop rail, mobile bottom destinations and message center. */
+:root {
+  --shell-sidebar-width: 4.55rem;
+  --shell-sidebar-expanded-width: 15rem;
+  --shell-mobile-nav-height: 4.45rem;
+}
+body.sidebar-expanded { --shell-sidebar-width: var(--shell-sidebar-expanded-width); }
+body.student-active #app.app-layout {
+  grid-template-columns: var(--shell-sidebar-width) minmax(0, 1fr) minmax(12rem, var(--shell-context-width));
+  transition: grid-template-columns .22s ease;
+}
+body.student-active .sidebar { overflow: hidden; transition: width .22s ease, box-shadow .22s ease; }
+body.student-active .sidebar nav { min-width: 0; }
+body.student-active .sidebar .nav { justify-content: center; gap: .65rem; padding-inline: .5rem; overflow: hidden; }
+body.student-active .sidebar .nav > span:not(.nav-icon) { max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; transition: opacity .16s ease, max-width .2s ease; }
+body.student-active.sidebar-expanded .sidebar .nav { justify-content: flex-start; padding-inline: .85rem; }
+body.student-active.sidebar-expanded .sidebar .nav > span:not(.nav-icon) { max-width: 10rem; opacity: 1; }
+body.student-active .sidebar .nav-icon { flex: 0 0 1.35rem; text-align: center; }
+body.student-active .learning-context { overflow: hidden; }
+#app .learning-context .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body.student-active #progress-view.progress-screen { overflow-x: hidden; }
+body.student-active .progress-content,
+body.student-active #progress-body,
+body.student-active .competency { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+
+.app-topbar .top-leading { display: flex; align-items: center; gap: .55rem; min-width: 0; }
+.app-topbar .nav-toggle { display: grid; flex: 0 0 auto; }
+.app-topbar .header-actions { display: flex; align-items: center; gap: .45rem; }
+.app-messages { position: relative; }
+.app-messages-trigger { cursor: pointer; list-style: none; }
+.app-messages-trigger::-webkit-details-marker { display: none; }
+.app-messages-trigger::marker { content: ''; }
+.app-messages-trigger svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.app-messages-panel {
+  position: absolute;
+  z-index: 120;
+  inset-block-start: calc(100% + .55rem);
+  inset-inline-end: 0;
+  width: min(19rem, calc(100vw - 1.5rem));
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 .8rem 2rem #25194524;
+}
+.app-messages-panel strong { display: block; margin-bottom: .45rem; }
+.app-messages-panel p { margin: 0 0 .35rem; font-size: .84rem; }
+.app-messages-panel span { color: var(--muted); font-size: .78rem; }
+body.student-active .sync-indicator {
+  display: grid; flex: 0 0 2.75rem; border-radius: .8rem; padding: 0;
+  margin: 0; color: var(--muted);
+}
+body.student-active .sync-glyph { display: grid; place-items: center; }
+.sync-glyph .sync-icon {
+  display: none; width: 1.35rem; height: 1.35rem;
+  fill: none; stroke: currentColor; stroke-width: 1.9;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.sync-indicator:not([data-state]) .sync-icon-refresh,
+.sync-indicator[data-state="pending"] .sync-icon-refresh,
+.sync-indicator[data-state="syncing"] .sync-icon-refresh,
+.sync-indicator[data-state="offline"] .sync-icon-warning,
+.sync-indicator[data-state="error"] .sync-icon-warning,
+.sync-indicator[data-state="synced"] .sync-icon-check { display: block; }
+body.student-active .sync-indicator[data-state="syncing"] { color: var(--primary); }
+body.student-active .sync-indicator[data-state="synced"] { color: var(--teal); }
+body.student-active .sync-indicator[data-state="offline"] { color: #765007; }
+body.student-active .sync-indicator[data-state="offline"] .sync-warning-outline { fill: #ffd47b; }
+body.student-active .sync-indicator[data-state="error"] { color: var(--red); }
+.sync-indicator[data-state="syncing"] .sync-icon-refresh { animation: sigma-sync-spin 1s linear infinite; }
+@keyframes sigma-sync-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .sync-indicator[data-state="syncing"] .sync-icon-refresh { animation: none; }
+}
+
+/* Route is intentionally only the map. No heading or progress banner consumes its viewport. */
+body.student-active #route-view.route-screen { grid-template-rows: minmax(0, 1fr); gap: 0; }
+body.student-active #route-view .route-map { width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; }
+body.student-active #route-view .route-map-scroll {
+  position: relative;
+  width: min(100%, 52rem);
+  max-width: 100%;
+  height: 100%;
+  margin-inline: auto;
+  padding: .25rem .4rem .5rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+body.student-active .learning-context .side-note { margin-top: auto; }
+
+/* Mobile: logo + sync + messages above; four compact destinations below. */
+.mobile-navigation { display: none; }
+@media (max-width: 46rem) {
+  body.student-active #app.app-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) var(--shell-mobile-nav-height);
+    gap: 0;
+    height: 100%;
+    padding: .35rem .65rem 0;
+    overflow: hidden;
+  }
+  body.student-active .workspace { grid-column: 1; grid-row: 1; width: 100%; height: 100%; min-width: 0; min-height: 0; }
+  body.student-active .sidebar { display: none; }
+  body.student-active .learning-context {
+    position: fixed;
+    z-index: 96;
+    inset: auto .65rem calc(var(--shell-mobile-nav-height) + .5rem);
+    display: flex;
+    width: auto;
+    height: auto;
+    max-height: min(68dvh, 28rem);
+    padding: .9rem;
+    border: 1px solid var(--line);
+    border-radius: 1.2rem;
+    background: #fff;
+    box-shadow: 0 .8rem 2rem #25194526;
+    visibility: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  body.student-active.context-open .learning-context { visibility: visible; }
+  body.student-active .learning-context .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.student-active .learning-context .side-note { display: block; }
+  body.student-active .nav-toggle,
+  body.student-active .context-toggle,
+  body.student-active .account-menu > summary { display: none; }
+  body.student-active .app-topbar .header-actions { gap: .35rem; }
+  body.student-active .account-menu > summary { display: none; }
+  body.student-active .sync-indicator { width: 2.25rem; height: 2.25rem; flex-basis: 2.25rem; }
+  body.student-active .app-messages-trigger { width: 2.25rem; height: 2.25rem; }
+  body.student-active #mobile-navigation:not([hidden]) {
+    display: grid;
+    grid-column: 1;
+    grid-row: 2;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    min-width: 0;
+    min-height: var(--shell-mobile-nav-height);
+    margin-inline: -.65rem;
+    padding: .35rem .45rem calc(.35rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: rgba(255,255,255,.97);
+    z-index: 92;
+  }
+  .mobile-nav-item {
+    display: flex;
+    min-width: 0;
+    min-height: 3.5rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .2rem;
+    padding: .25rem .1rem;
+    border: 0;
+    border-radius: .8rem;
+    color: #716a80;
+    background: transparent;
+    font-size: .65rem;
+    font-weight: 800;
+  }
+  .mobile-nav-item svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .mobile-nav-item.active { color: #5c35b4; background: #eee7ff; }
+  body.student-active.challenge-active #app.app-layout { grid-template-rows: minmax(0, 1fr); padding: 0; }
+  body.student-active.challenge-active #mobile-navigation { display: none !important; }
+  body.student-active.challenge-active .app-topbar .nav-toggle { display: none; }
+  body.student-active .account-menu-panel {
+    position: fixed;
+    inset-block-start: auto;
+    inset-block-end: calc(var(--shell-mobile-nav-height) + .5rem);
+    inset-inline-end: .7rem;
+    z-index: 125;
+  }
+  body.student-active .app-messages-panel { position: fixed; inset-block-start: calc(var(--shell-header-height) + .4rem); inset-inline-end: .65rem; }
+  body.student-active .nav-scrim:not([hidden]) { inset-block-end: var(--shell-mobile-nav-height); }
+  body.student-active #route-view.route-screen { gap: 0; }
+  body.student-active #route-view .route-map-scroll { padding: .1rem .15rem .35rem; }
+  body.student-active #progress-view.progress-screen { padding: .25rem .05rem .7rem; }
+}
+
+@media (min-width: 46.001rem) and (max-width: 72rem) {
+  body.student-active .nav-toggle { display: grid; }
+  body.student-active .context-toggle { display: grid; }
+  body.student-active #mobile-navigation { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.student-active #app.app-layout,
+  body.student-active .sidebar,
+  .mobile-nav-item { transition: none; }
+}
+
+body.admin-active .nav-toggle { display: grid; }
+
+@media (max-width: 72rem) {
+  body.student-active #app.app-layout { grid-template-columns: minmax(0, 1fr); }
+  body.student-active .workspace { grid-column: 1; }
+  body.admin-active .nav-toggle { display: grid; }
+}
+
+/* UX 04 — responsive learning shell; admin and challenge contracts remain separate. */
+body.student-active:not(.challenge-active) #app.app-layout {
+  --shell-context-width: 13.625rem;
+  --shell-sidebar-width: 13.625rem;
+  grid-template-columns: var(--shell-sidebar-width) minmax(0, 1fr) var(--shell-context-width);
+  grid-template-rows: minmax(0, 1fr);
+  transition: none;
+}
+body.student-active:not(.challenge-active):not(.sidebar-expanded) #app.app-layout {
+  grid-template-columns: minmax(0, 1fr) var(--shell-context-width);
+}
+body.student-active:not(.challenge-active):not(.sidebar-expanded) .workspace { grid-column: 1; }
+body.student-active:not(.challenge-active):not(.sidebar-expanded) .learning-context { grid-column: 2; }
+body.student-active:not(.challenge-active):not(.sidebar-expanded) .sidebar { display: none; }
+body.student-active .sidebar .nav { justify-content: flex-start; padding-inline: .85rem; }
+body.student-active .sidebar .nav > span:not(.nav-icon) { max-width: none; opacity: 1; }
+body.student-active .learning-context {
+  padding: .85rem;
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  background: var(--white);
+  overflow: hidden;
+}
+body.student-active #app .learning-context .stats {
+  grid-template-columns: minmax(0, 1fr);
+  gap: .55rem;
+  flex: none;
+}
+body.student-active #app .stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 0;
+  height: 4rem;
+  padding: .45rem .75rem;
+  border-radius: .85rem;
+  text-align: start;
+  color: var(--ink);
+}
+body.student-active #app .stat-summary {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 0;
+  width: 100%;
+}
+body.student-active #app .stat-icon { width: 1.4rem; height: 1.4rem; margin: 0; background: transparent; }
+body.student-active #app .stat strong { font-size: 1.3rem; line-height: 1.15; }
+body.student-active #app .learning-context .stat-label {
+  display: block;
+  padding: 0 0 0 1.95rem;
+  border: 0;
+  font-size: .72rem;
+  line-height: 1.15;
+  color: var(--muted);
+}
+.compact-metrics { display: none; min-width: 0; }
+body.student-active .route-detail { min-width: 0; }
+body.student-active #route-detail .module-popover {
+  position: static; transform: none; width: 100%; box-shadow: none; padding: .7rem;
+}
+body.student-active .learning-context .side-note { padding: .65rem; }
+body.student-active #route-view .route-map { position: relative; }
+body.student-active #route-view .route-map-scroll {
+  width: min(100%, 660px);
+  padding: 0;
+  scrollbar-gutter: auto;
+  scrollbar-width: none;
+  border-radius: 1.5rem;
+  background: radial-gradient(ellipse at 50% 48%, #eee7fb, #f5f1fb 65%, #f7f5fb);
+}
+body.student-active #route-view .route-map-scroll::-webkit-scrollbar { display: none; }
+.route-map-controls { position: absolute; right: .65rem; top: 50%; transform: translateY(-50%); display: grid; gap: .55rem; z-index: 10; }
+.route-map-controls button {
+  display: grid; place-items: center; width: 2.6rem; height: 2.6rem; padding: 0;
+  border-radius: 50%; border: 1px solid var(--line); color: #6540ac; background: #fff;
+  box-shadow: 0 5px 13px #28174418;
+}
+.route-map-controls button svg { width: 1.3rem; height: 1.3rem; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.route-map-controls button:disabled { opacity: .35; }
+@media (width < 1280px) {
+  body.student-active:not(.challenge-active) #app.app-layout {
+    grid-template-columns: minmax(0, 1fr) var(--shell-context-width);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  body.student-active:not(.challenge-active) .compact-metrics { display: block; grid-column: 1 / -1; grid-row: 1; z-index: 15; }
+  body.student-active:not(.challenge-active) .workspace { grid-column: 1; grid-row: 2; }
+  body.student-active:not(.challenge-active) .learning-context {
+    display: flex; position: relative; inset: auto; visibility: visible;
+    grid-column: 2; grid-row: 2; width: 100%; height: 100%; max-height: none; box-shadow: none;
+  }
+  body.student-active #compact-metrics .stats {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; margin: 0;
+  }
+  body.student-active #compact-metrics .stat {
+    position: relative; height: 3.35rem; padding: .35rem; align-items: center;
+  }
+  body.student-active #compact-metrics .stat-summary { justify-content: center; }
+  body.student-active #compact-metrics .stat-label {
+    position: absolute; inset-block-start: calc(100% + .3rem); inset-inline-start: 50%;
+    transform: translateX(-50%); z-index: 20; padding: .35rem .5rem; border-radius: .45rem;
+    background: var(--ink); color: white; font-size: .72rem; white-space: nowrap;
+    visibility: hidden; pointer-events: none;
+  }
+  body.student-active #compact-metrics .stat:first-child .stat-label { inset-inline-start: 0; transform: none; }
+  body.student-active #compact-metrics .stat:last-child .stat-label { inset-inline-start: auto; inset-inline-end: 0; transform: none; }
+  body.student-active #compact-metrics .stat:hover .stat-label,
+  body.student-active #compact-metrics .stat:focus-visible .stat-label,
+  body.student-active #compact-metrics .stat:focus .stat-label { visibility: visible; }
+  body.student-active:not(.challenge-active) .sidebar { display: none; }
+  body.student-active.nav-open:not(.challenge-active) .sidebar {
+    display: flex; position: fixed; inset: var(--shell-header-height) auto 0 0;
+    width: min(18rem, 84vw); height: auto; z-index: 91; visibility: visible;
+  }
+  body.student-active.nav-open .nav-scrim:not([hidden]) {
+    display: block; position: fixed; inset: var(--shell-header-height) 0 0; z-index: 90; background: #17112a70;
+  }
+}
+@media (max-width: 860px) {
+  body.student-active:not(.challenge-active) #app.app-layout,
+  body.student-active:not(.challenge-active):not(.sidebar-expanded) #app.app-layout { grid-template-columns: minmax(0, 1fr); }
+  body.student-active:not(.challenge-active) .learning-context { display: none; }
+}
+@media (max-width: 46rem) {
+  body.student-active:not(.challenge-active) #app.app-layout,
+  body.student-active:not(.challenge-active):not(.sidebar-expanded) #app.app-layout {
+    grid-template-rows: auto minmax(0, 1fr) var(--shell-mobile-nav-height); gap: .35rem;
+  }
+  body.student-active:not(.challenge-active) #mobile-navigation:not([hidden]) { grid-row: 3; }
+  body.student-active #compact-metrics .stats { gap: .3rem; }
+  body.student-active #compact-metrics .stat { height: 2.8rem; }
+  body.student-active #compact-metrics .stat-summary { gap: .3rem; }
+  body.student-active #compact-metrics .stat strong { font-size: 1rem; }
+  body.student-active #compact-metrics .stat-icon { width: 1.1rem; height: 1.1rem; }
+  .route-map-controls { right: .25rem; }
+}
+@media (min-width: 1280px) and (max-height: 640px) {
+  body.student-active #app .learning-context .stat { height: 3rem; }
+  body.student-active #app .learning-context .stats { gap: .3rem; }
+  body.student-active .learning-context { gap: .4rem; padding: .6rem; }
+}
+body.student-active.challenge-active .compact-metrics,
+body.student-active.challenge-active .learning-context { display: none; }
+body.student-active:not(.challenge-active).sidebar-expanded .sidebar { display: flex; }
+@media (width < 1280px) {
+  body.student-active:not(.challenge-active).sidebar-expanded .sidebar { display: none; }
+}
+
+/* Ruta PC de borde a borde vertical: conserva el gutter de los paneles. */
+@media (min-width: 1280px) {
+  body.student-active #app .workspace:has(> #route-view:not([hidden])) {
+    align-self: stretch;
+    height: auto;
+    margin-block: calc(-1 * var(--shell-gutter));
+  }
+  body.student-active #route-view .route-map-scroll { border-radius: 0; }
+}

@@ -1,5 +1,38 @@
 # Verificación de SIGMA
 
+## Incremento 012 · Microinteracciones
+
+- `npm test` aprobó 79 de 79 pruebas, incluidas las comprobaciones de hitos, recuperación de presentaciones, omisiones, reintentos y aislamiento. La validación del motor usó dobles de persistencia y transporte.
+- La migración 00800 y su prueba SQL pasaron en PostgreSQL 17.5 embebido. Se verificaron la secuencia, la unicidad tras reenvío y el rechazo entre cuentas y modos. La integración visual y Supabase remoto quedan pendientes.
+
+## Incremento 010 · Aprendizaje autónomo
+
+- `npm test` aprobó 71 de 71 casos. Las pruebas nuevas verifican recuperación local, separación por UUID y modo, reenvío idempotente tras perder la confirmación y exportación separada de evidencia e interacciones. Usan dobles de IndexedDB y del transporte.
+- La migración 00700 y `supabase/tests/learning_autonomy.sql` pasaron en PostgreSQL 17.5 embebido con los fixtures de SIGMA. Se verificaron el acceso propio, el rechazo entre cuentas y modos, la inmutabilidad de las sesiones nuevas desde la API directa y la conservación de las filas anteriores.
+- Quedan pendientes contrastar el DDL de Supabase con el preflight y validar la integración en navegador cuando se incorporen los controles de sesión.
+
+## Incremento 008 · Bancos y variantes
+
+- `npm test` aprobó 65 casos. Las pruebas cubren el reto fijo anterior, la selección por los tres criterios, las variantes numéricas, el rechazo de una pauta que obligaría a repetir preguntas, el catálogo de demostración sin red y la conservación de la evidencia al guardar, sincronizar y exportar.
+- La prueba de catálogo usa un doble de Cache Storage. El recorrido opcional de navegador con Supabase no se ejecutó en este incremento.
+
+## Parche 005 — ruta PC, prototipo 04
+
+- Base reconstruida desde SIGMA(1).zip, hotfix 003A y parche 004. Node.js 24: 54/54 pruebas aprobadas; incluye contrato de indicadores únicos y flechas de recorrido.
+- Pendiente de comprobación visual en Chrome/Edge: 1440, 1280, 1279, 1100 y 390 px; comprobar indicadores, flechas, menú, apertura de reto y retorno. El entorno de preparación no dispone de Chromium ejecutable. No se modificó Supabase ni se generaron resultados de investigación.
+
+## App Shell
+
+- `npm test` aprobó 49 de 49 casos, incluidas las comprobaciones de contrato del shell y la regresión de sincronización.
+- Chrome en modo sin interfaz gráfica pasó los recorridos sintéticos de estudiante y administración a 390, 768, 1280 y 1440 px. Se verificaron acceso, ruta, reto, guardado simulado, lista de usuarios, menú de cuenta, cierre de sesión, paneles plegables y cambio del indicador de sincronización. Se midió el scroll interno de la ruta y del reto con contenido largo, la posición de las acciones y la ausencia de scroll del documento.
+- Se usaron dobles de Auth, almacenamiento y sincronización en el navegador. Queda pendiente la prueba integral del shell con Supabase real, IndexedDB y lector de pantalla.
+
+## Rediseño de la interfaz
+
+- `npm test` aprobó 42 de 42 casos.
+- En Chrome sin interfaz gráfica, los recorridos sintéticos de estudiante y administración pasaron a 360, 768 y 1280 px sin desbordamiento horizontal. La prueba sirvió SIGMA desde una subruta y usó dobles de Auth y almacenamiento. Cubrió los campos de acceso, la visibilidad de la contraseña, el reto completo, la actualización de la ruta, las barras de competencias y la lista de usuarios.
+- El flujo del rediseño con cuentas reales y la comprobación con lector de pantalla quedan pendientes.
+
 ## Catálogo de autorización v0.3.0
 
 Usa una instancia local desechable de Supabase con `auth.users` y los roles estándar. Desde la raíz del repositorio, aplica la migración y ejecuta la prueba con `psql`. Los comandos usan el puerto habitual del entorno local. Ajusta el puerto si la instancia local usa otro.
@@ -62,7 +95,7 @@ La seguridad entre cuentas diferentes sigue pendiente de una prueba con dos cuen
 - [ ] Ingresar con la cuenta de demostración; ver cinco posiciones, solo una disponible.
 - [ ] Iniciar reto; pulsar Comprobar sin responder: debe mostrar aviso.
 - [ ] Elegir Martes: feedback correcto, explicación visible.
-- [ ] En pregunta 2, escribir `abc`: debe rechazar; escribir `14`: feedback incorrecto con explicación de 15.
+- [ ] En la pregunta de porcentajes, escribir `abc`: el botón permanece deshabilitado. Escribir `0` y comprobar que el feedback explica el cálculo con el total mostrado en esa variante.
 - [ ] Elegir la opción de proporciones iguales en pregunta 3, finalizar: 2/3 y +20 XP.
 - [ ] Regresar a ruta; verificar XP inicial +20 (si ya hay intentos, sumar a ese valor).
 - [ ] Recargar la página y comprobar que se recuperan la sesión, los XP y el intento.
@@ -97,3 +130,9 @@ psql -X -v ON_ERROR_STOP=1 -d sigma_admin_test `
   -f supabase/migrations/20261206000500_auth_operations.sql `
   -f supabase/tests/administration.sql
 ```
+
+### Parche 006: temas
+Pruebas automatizadas: resolución de apariencia, escenarios y contrato básico de integración con el shell. Pendiente verificar visualmente en navegador con cuenta real: cambiar apariencia y escenario, recargar, restablecer y alternar cuentas. La sincronización remota requiere la migración de preferencias 00600 aplicada y validada; este parche no contiene SQL.
+
+### Parche 007: ruta numerada y reto
+Verificar en escritorio y móvil: globo de los módulos completados, disponibles y bloqueados; cierre con Escape y clic externo; selección y comprobación de respuestas, guía conceptual sin respuestas, navegación y finalización de un intento. No cambia el motor, el contrato de intentos ni las políticas remotas. Pruebas automatizadas locales de regresión y contrato; validación visual e integral en navegador pendientes.

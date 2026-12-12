@@ -1,0 +1,1075 @@
+{
+  "templates": {
+    "goal": {
+      "levelId": 1,
+      "moment": "before",
+      "order": 1,
+      "dimension": "goal_setting",
+      "format": "goal_cards",
+      "prompt": "¿Qué quieres lograr en este módulo?",
+      "options": [
+        {
+          "id": "understand",
+          "label": "Comprender mejor el tema"
+        },
+        {
+          "id": "solve",
+          "label": "Resolver ejercicios con más seguridad"
+        },
+        {
+          "id": "explain",
+          "label": "Explicar cómo llego a una respuesta"
+        }
+      ],
+      "visual": {
+        "layout": "cards"
+      }
+    },
+    "time": {
+      "levelId": 1,
+      "moment": "after",
+      "order": 2,
+      "dimension": "time_management",
+      "format": "estimated_time",
+      "prompt": "¿Cuánto tiempo estimas que necesitarás para el siguiente nivel?",
+      "options": [
+        {
+          "id": "under_five",
+          "label": "Menos de 5 minutos"
+        },
+        {
+          "id": "five_to_ten",
+          "label": "De 5 a 10 minutos"
+        },
+        {
+          "id": "over_ten",
+          "label": "Más de 10 minutos"
+        }
+      ],
+      "visual": {
+        "layout": "selector"
+      }
+    },
+    "evaluation": {
+      "levelId": 2,
+      "moment": "after",
+      "order": 3,
+      "dimension": "learning_evaluation",
+      "format": "perceived_autonomy",
+      "prompt": "¿Cuánta ayuda crees que necesitarías para explicar tu procedimiento?",
+      "options": [
+        {
+          "id": "much_help",
+          "label": "Mucha ayuda"
+        },
+        {
+          "id": "some_help",
+          "label": "Algo de ayuda"
+        },
+        {
+          "id": "no_help",
+          "label": "Podría explicarlo por mi cuenta"
+        }
+      ],
+      "visual": {
+        "layout": "scale"
+      }
+    },
+    "reflection": {
+      "levelId": 3,
+      "moment": "after",
+      "order": 4,
+      "dimension": "self_reflection",
+      "format": "strategy_selection",
+      "prompt": "¿Qué estrategias te ayudaron y volverías a usar?",
+      "options": [
+        {
+          "id": "reread",
+          "label": "Volver a leer el enunciado"
+        },
+        {
+          "id": "check",
+          "label": "Comprobar el resultado de otra forma"
+        },
+        {
+          "id": "guide",
+          "label": "Consultar la guía"
+        },
+        {
+          "id": "compare",
+          "label": "Comparar dos maneras de resolver"
+        }
+      ],
+      "visual": {
+        "layout": "checklist"
+      }
+    },
+    "m1_goal_v2": {
+      "levelId": 1,
+      "moment": "before",
+      "order": 1,
+      "dimension": "goal_setting",
+      "format": "goal_cards",
+      "prompt": "¿Qué quieres fortalecer hoy?",
+      "options": [
+        {
+          "id": "understand",
+          "label": "Comprender los porcentajes",
+          "icon": "book"
+        },
+        {
+          "id": "solve",
+          "label": "Comparar cantidades",
+          "icon": "calc"
+        },
+        {
+          "id": "explain",
+          "label": "Explicar mis decisiones",
+          "icon": "talk"
+        }
+      ],
+      "visual": {
+        "layout": "cards",
+        "context": "Elige una meta para este módulo.",
+        "multiple": false
+      }
+    },
+    "m1_time_v2": {
+      "levelId": 1,
+      "moment": "after",
+      "order": 2,
+      "dimension": "time_management",
+      "format": "estimated_time",
+      "prompt": "¿Cuánto tiempo crees que necesitarás para este reto?",
+      "options": [
+        {
+          "id": "five",
+          "label": "5 minutos",
+          "icon": "clock"
+        },
+        {
+          "id": "ten",
+          "label": "10 minutos",
+          "icon": "clock"
+        },
+        {
+          "id": "fifteen",
+          "label": "15 minutos",
+          "icon": "clock"
+        },
+        {
+          "id": "twenty",
+          "label": "20 minutos",
+          "icon": "clock"
+        }
+      ],
+      "visual": {
+        "layout": "minutes",
+        "context": "Es una estimación personal, no un límite de tiempo.",
+        "multiple": false
+      }
+    },
+    "m1_evaluation_v2": {
+      "levelId": 2,
+      "moment": "after",
+      "order": 3,
+      "dimension": "learning_evaluation",
+      "format": "perceived_autonomy",
+      "prompt": "¿Podrías calcular un descuento sin ayuda?",
+      "options": [
+        {
+          "id": "much_help",
+          "label": "Necesito apoyo",
+          "icon": "low"
+        },
+        {
+          "id": "some_help",
+          "label": "Con alguna ayuda",
+          "icon": "mid"
+        },
+        {
+          "id": "no_help",
+          "label": "Por mi cuenta",
+          "icon": "high"
+        }
+      ],
+      "visual": {
+        "layout": "scale",
+        "context": "Piensa en los niveles anteriores.",
+        "multiple": false
+      }
+    },
+    "m1_reflection_v2": {
+      "levelId": 3,
+      "moment": "after",
+      "order": 4,
+      "dimension": "self_reflection",
+      "format": "strategy_selection",
+      "prompt": "¿Qué estrategia usarías en un nuevo reto?",
+      "options": [
+        {
+          "id": "concept",
+          "label": "Revisar los datos",
+          "icon": "book"
+        },
+        {
+          "id": "procedure",
+          "label": "Comprobar mis cálculos",
+          "icon": "list"
+        },
+        {
+          "id": "verify",
+          "label": "Explicar mi procedimiento",
+          "icon": "refresh"
+        }
+      ],
+      "visual": {
+        "layout": "list",
+        "context": "Elige una acción para continuar aprendiendo.",
+        "multiple": false
+      }
+    },
+    "m2_goal_v2": {
+      "levelId": 1,
+      "moment": "before",
+      "order": 1,
+      "dimension": "goal_setting",
+      "format": "goal_cards",
+      "prompt": "¿Cuál será tu objetivo en este desafío?",
+      "options": [
+        {
+          "id": "understand",
+          "label": "Comprender las ecuaciones",
+          "icon": "book"
+        },
+        {
+          "id": "solve",
+          "label": "Resolver con mayor precisión",
+          "icon": "calc"
+        },
+        {
+          "id": "explain",
+          "label": "Comprobar mis soluciones",
+          "icon": "talk"
+        }
+      ],
+      "visual": {
+        "layout": "cards",
+        "context": "Elige una meta para este módulo.",
+        "multiple": false
+      }
+    },
+    "m2_time_v2": {
+      "levelId": 1,
+      "moment": "after",
+      "order": 2,
+      "dimension": "time_management",
+      "format": "time_perception",
+      "prompt": "¿Cómo consideras que aprovechaste tu tiempo?",
+      "options": [
+        {
+          "id": "not_enough",
+          "label": "Me faltó tiempo",
+          "icon": "clock"
+        },
+        {
+          "id": "enough",
+          "label": "Tuve el tiempo necesario",
+          "icon": "clock"
+        },
+        {
+          "id": "extra",
+          "label": "Me sobró tiempo",
+          "icon": "clock"
+        }
+      ],
+      "visual": {
+        "layout": "cards",
+        "context": "Elige la opción que mejor describa tu experiencia o decisión.",
+        "multiple": false
+      }
+    },
+    "m2_evaluation_v2": {
+      "levelId": 2,
+      "moment": "after",
+      "order": 3,
+      "dimension": "learning_evaluation",
+      "format": "perceived_autonomy",
+      "prompt": "¿Podrías resolver otra ecuación sin ayuda?",
+      "options": [
+        {
+          "id": "much_help",
+          "label": "Necesito apoyo",
+          "icon": "low"
+        },
+        {
+          "id": "some_help",
+          "label": "Con alguna ayuda",
+          "icon": "mid"
+        },
+        {
+          "id": "no_help",
+          "label": "Por mi cuenta",
+          "icon": "high"
+        }
+      ],
+      "visual": {
+        "layout": "scale",
+        "context": "Piensa en los niveles anteriores.",
+        "multiple": false
+      }
+    },
+    "m2_reflection_v2": {
+      "levelId": 3,
+      "moment": "after",
+      "order": 4,
+      "dimension": "self_reflection",
+      "format": "strategy_selection",
+      "prompt": "¿Qué necesitas reforzar para resolver nuevas ecuaciones?",
+      "options": [
+        {
+          "id": "concept",
+          "label": "Interpretar la expresión",
+          "icon": "book"
+        },
+        {
+          "id": "procedure",
+          "label": "Organizar los pasos",
+          "icon": "list"
+        },
+        {
+          "id": "verify",
+          "label": "Verificar la solución",
+          "icon": "refresh"
+        }
+      ],
+      "visual": {
+        "layout": "list",
+        "context": "Elige una acción para continuar aprendiendo.",
+        "multiple": false
+      }
+    },
+    "m3_goal_v2": {
+      "levelId": 1,
+      "moment": "before",
+      "order": 1,
+      "dimension": "goal_setting",
+      "format": "goal_cards",
+      "prompt": "¿Qué habilidad quieres desarrollar?",
+      "options": [
+        {
+          "id": "understand",
+          "label": "Interpretar tablas",
+          "icon": "book"
+        },
+        {
+          "id": "solve",
+          "label": "Relacionar variables",
+          "icon": "calc"
+        },
+        {
+          "id": "explain",
+          "label": "Explicar patrones",
+          "icon": "talk"
+        }
+      ],
+      "visual": {
+        "layout": "cards",
+        "context": "Elige una meta para este módulo.",
+        "multiple": false
+      }
+    },
+    "m3_time_v2": {
+      "levelId": 1,
+      "moment": "after",
+      "order": 2,
+      "dimension": "time_management",
+      "format": "time_strategy",
+      "prompt": "Si un ejercicio te toma más tiempo del esperado, ¿qué harías?",
+      "options": [
+        {
+          "id": "continue",
+          "label": "Seguir intentando resolverlo",
+          "icon": "refresh"
+        },
+        {
+          "id": "guide",
+          "label": "Consultar la guía del tema",
+          "icon": "book"
+        },
+        {
+          "id": "help",
+          "label": "Solicitar ayuda",
+          "icon": "talk"
+        }
+      ],
+      "visual": {
+        "layout": "list",
+        "context": "Elige la opción que mejor describa tu experiencia o decisión.",
+        "multiple": false
+      }
+    },
+    "m3_evaluation_v2": {
+      "levelId": 2,
+      "moment": "after",
+      "order": 3,
+      "dimension": "learning_evaluation",
+      "format": "perceived_autonomy",
+      "prompt": "¿Podrías interpretar una tabla diferente?",
+      "options": [
+        {
+          "id": "much_help",
+          "label": "Necesito apoyo",
+          "icon": "low"
+        },
+        {
+          "id": "some_help",
+          "label": "Con alguna ayuda",
+          "icon": "mid"
+        },
+        {
+          "id": "no_help",
+          "label": "Por mi cuenta",
+          "icon": "high"
+        }
+      ],
+      "visual": {
+        "layout": "scale",
+        "context": "Piensa en los niveles anteriores.",
+        "multiple": false
+      }
+    },
+    "m3_reflection_v2": {
+      "levelId": 3,
+      "moment": "after",
+      "order": 4,
+      "dimension": "self_reflection",
+      "format": "strategy_selection",
+      "prompt": "¿Qué te conviene reforzar después?",
+      "options": [
+        {
+          "id": "concept",
+          "label": "Leer los datos",
+          "icon": "book"
+        },
+        {
+          "id": "procedure",
+          "label": "Identificar relaciones",
+          "icon": "list"
+        },
+        {
+          "id": "verify",
+          "label": "Explicar los resultados",
+          "icon": "refresh"
+        }
+      ],
+      "visual": {
+        "layout": "list",
+        "context": "Elige una acción para continuar aprendiendo.",
+        "multiple": false
+      }
+    },
+    "m4_goal_v2": {
+      "levelId": 1,
+      "moment": "before",
+      "order": 1,
+      "dimension": "goal_setting",
+      "format": "goal_cards",
+      "prompt": "¿Qué te propones aprender?",
+      "options": [
+        {
+          "id": "understand",
+          "label": "Diferenciar área y perímetro",
+          "icon": "book"
+        },
+        {
+          "id": "solve",
+          "label": "Calcular medidas",
+          "icon": "calc"
+        },
+        {
+          "id": "explain",
+          "label": "Justificar mis respuestas",
+          "icon": "talk"
+        }
+      ],
+      "visual": {
+        "layout": "cards",
+        "context": "Elige una meta para este módulo.",
+        "multiple": false
+      }
+    },
+    "m4_time_v2": {
+      "levelId": 1,
+      "moment": "after",
+      "order": 2,
+      "dimension": "time_management",
+      "format": "time_strategy",
+      "prompt": "¿Cómo organizarás tu tiempo para resolver el siguiente reto?",
+      "options": [
+        {
+          "id": "order",
+          "label": "Resolver en orden",
+          "icon": "list"
+        },
+        {
+          "id": "pace",
+          "label": "Dar más tiempo a lo difícil",
+          "icon": "clock"
+        },
+        {
+          "id": "check",
+          "label": "Reservar un momento para comprobar",
+          "icon": "refresh"
+        }
+      ],
+      "visual": {
+        "layout": "list",
+        "context": "Elige la opción que mejor describa tu experiencia o decisión.",
+        "multiple": false
+      }
+    },
+    "m4_evaluation_v2": {
+      "levelId": 2,
+      "moment": "after",
+      "order": 3,
+      "dimension": "learning_evaluation",
+      "format": "perceived_autonomy",
+      "prompt": "¿Podrías decidir cuándo calcular área o perímetro en una situación nueva?",
+      "options": [
+        {
+          "id": "much_help",
+          "label": "Necesito apoyo",
+          "icon": "low"
+        },
+        {
+          "id": "some_help",
+          "label": "Con alguna ayuda",
+          "icon": "mid"
+        },
+        {
+          "id": "no_help",
+          "label": "Por mi cuenta",
+          "icon": "high"
+        }
+      ],
+      "visual": {
+        "layout": "scale",
+        "context": "Piensa en los niveles anteriores.",
+        "multiple": false
+      }
+    },
+    "m4_reflection_v2": {
+      "levelId": 3,
+      "moment": "after",
+      "order": 4,
+      "dimension": "self_reflection",
+      "format": "strategy_selection",
+      "prompt": "¿Qué revisarías antes de resolver otro problema?",
+      "options": [
+        {
+          "id": "concept",
+          "label": "Revisar las unidades",
+          "icon": "book"
+        },
+        {
+          "id": "procedure",
+          "label": "Revisar las fórmulas",
+          "icon": "list"
+        },
+        {
+          "id": "verify",
+          "label": "Comprobar el procedimiento",
+          "icon": "refresh"
+        }
+      ],
+      "visual": {
+        "layout": "list",
+        "context": "Elige una acción para continuar aprendiendo.",
+        "multiple": false
+      }
+    },
+    "m5_goal_v2": {
+      "levelId": 1,
+      "moment": "before",
+      "order": 1,
+      "dimension": "goal_setting",
+      "format": "goal_cards",
+      "prompt": "¿Qué quieres alcanzar en el último módulo?",
+      "options": [
+        {
+          "id": "understand",
+          "label": "Interpretar datos",
+          "icon": "book"
+        },
+        {
+          "id": "solve",
+          "label": "Calcular probabilidades",
+          "icon": "calc"
+        },
+        {
+          "id": "explain",
+          "label": "Argumentar conclusiones",
+          "icon": "talk"
+        }
+      ],
+      "visual": {
+        "layout": "cards",
+        "context": "Elige una meta para este módulo.",
+        "multiple": false
+      }
+    },
+    "m5_time_v2": {
+      "levelId": 1,
+      "moment": "after",
+      "order": 2,
+      "dimension": "time_management",
+      "format": "time_perception",
+      "prompt": "¿Necesitaste más o menos tiempo del que esperabas?",
+      "options": [
+        {
+          "id": "less",
+          "label": "Menos del esperado",
+          "icon": "clock"
+        },
+        {
+          "id": "expected",
+          "label": "Lo que esperaba",
+          "icon": "clock"
+        },
+        {
+          "id": "more",
+          "label": "Más del esperado",
+          "icon": "clock"
+        }
+      ],
+      "visual": {
+        "layout": "cards",
+        "context": "Elige la opción que mejor describa tu experiencia o decisión.",
+        "multiple": false
+      }
+    },
+    "m5_evaluation_v2": {
+      "levelId": 2,
+      "moment": "after",
+      "order": 3,
+      "dimension": "learning_evaluation",
+      "format": "perceived_autonomy",
+      "prompt": "¿Podrías interpretar otra situación de azar sin ayuda?",
+      "options": [
+        {
+          "id": "much_help",
+          "label": "Necesito apoyo",
+          "icon": "low"
+        },
+        {
+          "id": "some_help",
+          "label": "Con alguna ayuda",
+          "icon": "mid"
+        },
+        {
+          "id": "no_help",
+          "label": "Por mi cuenta",
+          "icon": "high"
+        }
+      ],
+      "visual": {
+        "layout": "scale",
+        "context": "Piensa en los niveles anteriores.",
+        "multiple": false
+      }
+    },
+    "m5_reflection_v2": {
+      "levelId": 3,
+      "moment": "after",
+      "order": 4,
+      "dimension": "self_reflection",
+      "format": "strategy_selection",
+      "prompt": "¿Qué estrategia quieres conservar para futuros aprendizajes?",
+      "options": [
+        {
+          "id": "concept",
+          "label": "Analizar los datos",
+          "icon": "book"
+        },
+        {
+          "id": "procedure",
+          "label": "Comprobar resultados",
+          "icon": "list"
+        },
+        {
+          "id": "verify",
+          "label": "Justificar mis conclusiones",
+          "icon": "refresh"
+        }
+      ],
+      "visual": {
+        "layout": "list",
+        "context": "Elige una acción para continuar aprendiendo.",
+        "multiple": false
+      }
+    }
+  },
+  "modules": [
+    {
+      "id": "pil-m1",
+      "mode": "pilot",
+      "checkpoints": [
+        {
+          "id": "pil-m1-goal",
+          "version": 1,
+          "template": "goal"
+        },
+        {
+          "id": "pil-m1-time",
+          "version": 1,
+          "template": "time"
+        },
+        {
+          "id": "pil-m1-evaluation",
+          "version": 1,
+          "template": "evaluation"
+        },
+        {
+          "id": "pil-m1-reflection",
+          "version": 1,
+          "template": "reflection"
+        },
+        {
+          "id": "pil-m1-goal",
+          "version": 2,
+          "template": "m1_goal_v2"
+        },
+        {
+          "id": "pil-m1-time",
+          "version": 2,
+          "template": "m1_time_v2"
+        },
+        {
+          "id": "pil-m1-evaluation",
+          "version": 2,
+          "template": "m1_evaluation_v2"
+        },
+        {
+          "id": "pil-m1-reflection",
+          "version": 2,
+          "template": "m1_reflection_v2"
+        }
+      ]
+    },
+    {
+      "id": "pil-m2",
+      "mode": "pilot",
+      "checkpoints": [
+        {
+          "id": "pil-m2-goal",
+          "version": 1,
+          "template": "goal"
+        },
+        {
+          "id": "pil-m2-time",
+          "version": 1,
+          "template": "time"
+        },
+        {
+          "id": "pil-m2-evaluation",
+          "version": 1,
+          "template": "evaluation"
+        },
+        {
+          "id": "pil-m2-reflection",
+          "version": 1,
+          "template": "reflection"
+        },
+        {
+          "id": "pil-m2-goal",
+          "version": 2,
+          "template": "m2_goal_v2"
+        },
+        {
+          "id": "pil-m2-time",
+          "version": 2,
+          "template": "m2_time_v2"
+        },
+        {
+          "id": "pil-m2-evaluation",
+          "version": 2,
+          "template": "m2_evaluation_v2"
+        },
+        {
+          "id": "pil-m2-reflection",
+          "version": 2,
+          "template": "m2_reflection_v2"
+        }
+      ]
+    },
+    {
+      "id": "pil-m3",
+      "mode": "pilot",
+      "checkpoints": [
+        {
+          "id": "pil-m3-goal",
+          "version": 1,
+          "template": "goal"
+        },
+        {
+          "id": "pil-m3-time",
+          "version": 1,
+          "template": "time"
+        },
+        {
+          "id": "pil-m3-evaluation",
+          "version": 1,
+          "template": "evaluation"
+        },
+        {
+          "id": "pil-m3-reflection",
+          "version": 1,
+          "template": "reflection"
+        },
+        {
+          "id": "pil-m3-goal",
+          "version": 2,
+          "template": "m3_goal_v2"
+        },
+        {
+          "id": "pil-m3-time",
+          "version": 2,
+          "template": "m3_time_v2"
+        },
+        {
+          "id": "pil-m3-evaluation",
+          "version": 2,
+          "template": "m3_evaluation_v2"
+        },
+        {
+          "id": "pil-m3-reflection",
+          "version": 2,
+          "template": "m3_reflection_v2"
+        }
+      ]
+    },
+    {
+      "id": "pil-m4",
+      "mode": "pilot",
+      "checkpoints": [
+        {
+          "id": "pil-m4-goal",
+          "version": 1,
+          "template": "goal"
+        },
+        {
+          "id": "pil-m4-time",
+          "version": 1,
+          "template": "time"
+        },
+        {
+          "id": "pil-m4-evaluation",
+          "version": 1,
+          "template": "evaluation"
+        },
+        {
+          "id": "pil-m4-reflection",
+          "version": 1,
+          "template": "reflection"
+        },
+        {
+          "id": "pil-m4-goal",
+          "version": 2,
+          "template": "m4_goal_v2"
+        },
+        {
+          "id": "pil-m4-time",
+          "version": 2,
+          "template": "m4_time_v2"
+        },
+        {
+          "id": "pil-m4-evaluation",
+          "version": 2,
+          "template": "m4_evaluation_v2"
+        },
+        {
+          "id": "pil-m4-reflection",
+          "version": 2,
+          "template": "m4_reflection_v2"
+        }
+      ]
+    },
+    {
+      "id": "pil-m5",
+      "mode": "pilot",
+      "checkpoints": [
+        {
+          "id": "pil-m5-goal",
+          "version": 1,
+          "template": "goal"
+        },
+        {
+          "id": "pil-m5-time",
+          "version": 1,
+          "template": "time"
+        },
+        {
+          "id": "pil-m5-evaluation",
+          "version": 1,
+          "template": "evaluation"
+        },
+        {
+          "id": "pil-m5-reflection",
+          "version": 1,
+          "template": "reflection"
+        },
+        {
+          "id": "pil-m5-goal",
+          "version": 2,
+          "template": "m5_goal_v2"
+        },
+        {
+          "id": "pil-m5-time",
+          "version": 2,
+          "template": "m5_time_v2"
+        },
+        {
+          "id": "pil-m5-evaluation",
+          "version": 2,
+          "template": "m5_evaluation_v2"
+        },
+        {
+          "id": "pil-m5-reflection",
+          "version": 2,
+          "template": "m5_reflection_v2"
+        }
+      ]
+    },
+    {
+      "id": "demo-m1-full",
+      "mode": "demo",
+      "checkpoints": [
+        {
+          "id": "demo-m1-full-goal",
+          "version": 1,
+          "template": "m1_goal_v2"
+        },
+        {
+          "id": "demo-m1-full-time",
+          "version": 1,
+          "template": "m1_time_v2"
+        },
+        {
+          "id": "demo-m1-full-evaluation",
+          "version": 1,
+          "template": "m1_evaluation_v2"
+        },
+        {
+          "id": "demo-m1-full-reflection",
+          "version": 1,
+          "template": "m1_reflection_v2"
+        }
+      ]
+    },
+    {
+      "id": "demo-m2-full",
+      "mode": "demo",
+      "checkpoints": [
+        {
+          "id": "demo-m2-full-goal",
+          "version": 1,
+          "template": "m2_goal_v2"
+        },
+        {
+          "id": "demo-m2-full-time",
+          "version": 1,
+          "template": "m2_time_v2"
+        },
+        {
+          "id": "demo-m2-full-evaluation",
+          "version": 1,
+          "template": "m2_evaluation_v2"
+        },
+        {
+          "id": "demo-m2-full-reflection",
+          "version": 1,
+          "template": "m2_reflection_v2"
+        }
+      ]
+    },
+    {
+      "id": "demo-m3-full",
+      "mode": "demo",
+      "checkpoints": [
+        {
+          "id": "demo-m3-full-goal",
+          "version": 1,
+          "template": "m3_goal_v2"
+        },
+        {
+          "id": "demo-m3-full-time",
+          "version": 1,
+          "template": "m3_time_v2"
+        },
+        {
+          "id": "demo-m3-full-evaluation",
+          "version": 1,
+          "template": "m3_evaluation_v2"
+        },
+        {
+          "id": "demo-m3-full-reflection",
+          "version": 1,
+          "template": "m3_reflection_v2"
+        }
+      ]
+    },
+    {
+      "id": "demo-m4-full",
+      "mode": "demo",
+      "checkpoints": [
+        {
+          "id": "demo-m4-full-goal",
+          "version": 1,
+          "template": "m4_goal_v2"
+        },
+        {
+          "id": "demo-m4-full-time",
+          "version": 1,
+          "template": "m4_time_v2"
+        },
+        {
+          "id": "demo-m4-full-evaluation",
+          "version": 1,
+          "template": "m4_evaluation_v2"
+        },
+        {
+          "id": "demo-m4-full-reflection",
+          "version": 1,
+          "template": "m4_reflection_v2"
+        }
+      ]
+    },
+    {
+      "id": "demo-m5-full",
+      "mode": "demo",
+      "checkpoints": [
+        {
+          "id": "demo-m5-full-goal",
+          "version": 1,
+          "template": "m5_goal_v2"
+        },
+        {
+          "id": "demo-m5-full-time",
+          "version": 1,
+          "template": "m5_time_v2"
+        },
+        {
+          "id": "demo-m5-full-evaluation",
+          "version": 1,
+          "template": "m5_evaluation_v2"
+        },
+        {
+          "id": "demo-m5-full-reflection",
+          "version": 1,
+          "template": "m5_reflection_v2"
+        }
+      ]
+    }
+  ]
+}

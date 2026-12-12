@@ -1,5 +1,5 @@
 -- Ejecutar únicamente desde SQL Editor autorizado. Sustituir el UUID del dueño
--- confirmado en Auth. Primera ejecución vincula el código; la segunda requiere MFA.
+-- confirmado en Auth. Ejecutar después de la migración 01000.
 begin;
 set local search_path = pg_catalog;
 
@@ -18,12 +18,9 @@ begin
     update sigma_authz.admin_lock set revision=revision+1 where singleton;
     if not exists(select from public.profiles where id=owner_id) then
         insert into public.profiles(id,access_code,status) values(owner_id,'ADMIN-01','active');
-        raise notice 'ADMIN-01 vinculado. Entra a Seguridad de la cuenta y verifica TOTP. Después ejecuta este archivo nuevamente.';
-        return;
     end if;
-    if not exists(select from public.profiles where id=owner_id and access_code='ADMIN-01' and status='active')
-        or not exists(select from auth.mfa_factors where user_id=owner_id and factor_type='totp' and status='verified') then
-        raise exception 'El perfil ADMIN-01 debe estar activo y tener TOTP verificado';
+    if not exists(select from public.profiles where id=owner_id and access_code='ADMIN-01' and status='active') then
+        raise exception 'El perfil ADMIN-01 debe estar activo';
     end if;
     select id into strict root_role from sigma_authz.roles where code='superadmin' and protected and status='active';
     insert into sigma_authz.account_roles(account_id,role_id,scope,assigned_by,assignment_source)

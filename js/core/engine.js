@@ -21,6 +21,27 @@ export function summarize(attempts) {
 export function validateChallenge(c) {
   if (!c || !c.id || !Number.isInteger(c.version) || !c.moduleId || !['demo','pilot'].includes(c.mode) || !Array.isArray(c.questions) || !c.questions.length) throw new Error('Banco de retos inválido');
   const ids=new Set();
-  for(const q of c.questions){if(!q.id || ids.has(q.id) || !competencies[q.competency] || !q.prompt || !q.feedback) throw new Error('Pregunta inválida'); ids.add(q.id);if(q.type==='choice'){if(!Array.isArray(q.options)||q.options.length<2||new Set(q.options.map(o=>o.id)).size!==q.options.length||!q.options.some(o=>o.id===q.answer))throw new Error('Opciones inválidas');}else if(q.type==='numeric'){if(!Number.isFinite(q.answer)||!Number.isFinite(q.tolerance??0)||(q.tolerance??0)<0)throw new Error('Respuesta numérica inválida');}else throw new Error('Tipo inválido');}
+  for (const question of c.questions) {
+    validateQuestion(question);
+    if (ids.has(question.id)) throw new Error('Pregunta duplicada');
+    ids.add(question.id);
+  }
   return c;
+}
+
+export function validateQuestion(question) {
+  if (!question || typeof question.id !== 'string' || !question.id.trim() ||
+      !Object.hasOwn(competencies, question.competency) ||
+      typeof question.prompt !== 'string' || !question.prompt.trim() ||
+      typeof question.feedback !== 'string' || !question.feedback.trim()) throw new Error('Pregunta inválida');
+  if (question.type === 'choice') {
+    if (!Array.isArray(question.options) || question.options.length < 2 ||
+        question.options.some(option => typeof option?.id !== 'string' || !option.id ||
+          typeof option.text !== 'string' || !option.text.trim()) ||
+        new Set(question.options.map(option => option.id)).size !== question.options.length ||
+        !question.options.some(option => option.id === question.answer)) throw new Error('Opciones inválidas');
+  } else if (question.type === 'numeric') {
+    if (!Number.isFinite(question.answer) || !Number.isFinite(question.tolerance ?? 0) ||
+        (question.tolerance ?? 0) < 0) throw new Error('Respuesta numérica inválida');
+  } else throw new Error('Tipo inválido');
 }

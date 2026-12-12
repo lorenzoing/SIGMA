@@ -2,4 +2,2412 @@
 {"id":"demo-q1","competency":"interpretacion","type":"choice","prompt":"Una estudiante dedica 20 minutos a matemáticas el lunes, 35 el martes y 25 el miércoles. ¿Qué día dedicó más tiempo?","options":[{"id":"a","text":"Lunes"},{"id":"b","text":"Martes"},{"id":"c","text":"Miércoles"},{"id":"d","text":"Todos por igual"}],"answer":"b","feedback":"Compara los tres valores: 35 es mayor que 25 y 20. El martes fue el día con mayor tiempo de estudio."},
 {"id":"demo-q2","competency":"formulacion","type":"numeric","prompt":"Un reto tiene 20 preguntas. Si respondes correctamente el 75 %, ¿cuántas respuestas correctas obtienes?","answer":15,"tolerance":0,"feedback":"Convierte 75 % a 0,75 y multiplica por 20: 0,75 × 20 = 15 respuestas correctas."},
 {"id":"demo-q3","competency":"argumentacion","type":"choice","prompt":"Un compañero afirma que obtener 8 de 10 aciertos siempre es mejor que obtener 16 de 20. ¿Cuál es la justificación matemática adecuada?","options":[{"id":"a","text":"Es mejor 8 de 10 porque hay menos preguntas."},{"id":"b","text":"Es mejor 16 de 20 porque hay más aciertos."},{"id":"c","text":"Las proporciones son iguales: ambas equivalen al 80 %."},{"id":"d","text":"No se pueden comparar proporciones con denominadores diferentes."}],"answer":"c","feedback":"Al dividir aciertos entre preguntas, 8 ÷ 10 = 0,8 y 16 ÷ 20 = 0,8. Los porcentajes de acierto son iguales."}
-]}]
+]},
+{
+  "id": "ch-demo-01",
+  "version": 2,
+  "moduleId": "m1",
+  "mode": "demo",
+  "title": "Decisiones con números",
+  "blueprint": [
+    {"competency":"interpretacion","content":"comparacion-de-datos","difficulty":"basica"},
+    {"competency":"formulacion","content":"porcentajes","difficulty":"basica"},
+    {"competency":"argumentacion","content":"proporciones-equivalentes","difficulty":"basica"}
+  ],
+  "bank": {
+    "id": "decisiones-demo",
+    "version": 1,
+    "mode": "demo",
+    "questions": [
+      {
+        "id":"demo-q1","version":1,"competency":"interpretacion","content":"comparacion-de-datos","difficulty":"basica",
+        "variants":[
+          {"id":"original","parameters":{"lunes":20,"martes":35,"miercoles":25},"type":"choice","prompt":"Una estudiante dedica 20 minutos a matemáticas el lunes, 35 el martes y 25 el miércoles. ¿Qué día dedicó más tiempo?","options":[{"id":"a","text":"Lunes"},{"id":"b","text":"Martes"},{"id":"c","text":"Miércoles"},{"id":"d","text":"Todos por igual"}],"answer":"b","feedback":"Compara los tres valores: 35 es mayor que 25 y 20. El martes fue el día con mayor tiempo de estudio."}
+        ]
+      },
+      {
+        "id":"demo-q2","version":1,"competency":"formulacion","content":"porcentajes","difficulty":"basica",
+        "variants":[
+          {"id":"original","parameters":{"total":20,"porcentaje":75},"type":"numeric","prompt":"Un reto tiene 20 preguntas. Si respondes correctamente el 75 %, ¿cuántas respuestas correctas obtienes?","answer":15,"tolerance":0,"feedback":"Convierte 75 % a 0,75 y multiplica por 20: 0,75 × 20 = 15 respuestas correctas."},
+          {"id":"total-24","parameters":{"total":24,"porcentaje":75},"type":"numeric","prompt":"Un reto tiene 24 preguntas. Si respondes correctamente el 75 %, ¿cuántas respuestas correctas obtienes?","answer":18,"tolerance":0,"feedback":"Convierte 75 % a 0,75 y multiplica por 24: 0,75 × 24 = 18 respuestas correctas."},
+          {"id":"total-32","parameters":{"total":32,"porcentaje":75},"type":"numeric","prompt":"Un reto tiene 32 preguntas. Si respondes correctamente el 75 %, ¿cuántas respuestas correctas obtienes?","answer":24,"tolerance":0,"feedback":"Convierte 75 % a 0,75 y multiplica por 32: 0,75 × 32 = 24 respuestas correctas."}
+        ]
+      },
+      {
+        "id":"demo-q3","version":1,"competency":"argumentacion","content":"proporciones-equivalentes","difficulty":"basica",
+        "variants":[
+          {"id":"original","parameters":{"aciertos_a":8,"total_a":10,"aciertos_b":16,"total_b":20},"type":"choice","prompt":"Un compañero afirma que obtener 8 de 10 aciertos siempre es mejor que obtener 16 de 20. ¿Cuál es la justificación matemática adecuada?","options":[{"id":"a","text":"Es mejor 8 de 10 porque hay menos preguntas."},{"id":"b","text":"Es mejor 16 de 20 porque hay más aciertos."},{"id":"c","text":"Las proporciones son iguales: ambas equivalen al 80 %."},{"id":"d","text":"No se pueden comparar proporciones con denominadores diferentes."}],"answer":"c","feedback":"Al dividir aciertos entre preguntas, 8 ÷ 10 = 0,8 y 16 ÷ 20 = 0,8. Los porcentajes de acierto son iguales."}
+        ]
+      }
+    ]
+  }
+},
+{
+  "id": "ch-demo-m1-full",
+  "moduleId": "demo-m1-full",
+  "version": 1,
+  "mode": "demo",
+  "status": "published",
+  "title": "Porcentajes y descuentos",
+  "blueprint": [
+    {
+      "competency": "interpretacion",
+      "content": "porcentaje-significado",
+      "difficulty": "basica"
+    },
+    {
+      "competency": "formulacion",
+      "content": "importe-descuento",
+      "difficulty": "basica"
+    },
+    {
+      "competency": "formulacion",
+      "content": "precio-final",
+      "difficulty": "intermedia"
+    },
+    {
+      "competency": "interpretacion",
+      "content": "comparar-ofertas",
+      "difficulty": "intermedia"
+    },
+    {
+      "competency": "argumentacion",
+      "content": "justificar-comparacion",
+      "difficulty": "avanzada"
+    },
+    {
+      "competency": "argumentacion",
+      "content": "descuentos-sucesivos",
+      "difficulty": "avanzada"
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "label": "reconocer",
+      "blueprint": [
+        {
+          "competency": "interpretacion",
+          "content": "porcentaje-significado",
+          "difficulty": "basica"
+        },
+        {
+          "competency": "formulacion",
+          "content": "importe-descuento",
+          "difficulty": "basica"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "aplicar",
+      "blueprint": [
+        {
+          "competency": "formulacion",
+          "content": "precio-final",
+          "difficulty": "intermedia"
+        },
+        {
+          "competency": "interpretacion",
+          "content": "comparar-ofertas",
+          "difficulty": "intermedia"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "justificar_transferir",
+      "blueprint": [
+        {
+          "competency": "argumentacion",
+          "content": "justificar-comparacion",
+          "difficulty": "avanzada"
+        },
+        {
+          "competency": "argumentacion",
+          "content": "descuentos-sucesivos",
+          "difficulty": "avanzada"
+        }
+      ]
+    }
+  ],
+  "guide": {
+    "title": "Porcentajes y ofertas",
+    "topics": [
+      [
+        "Porcentaje",
+        "Una tasa porcentual p se expresa como p/100. El porcentaje siempre se aplica a una cantidad de referencia."
+      ],
+      [
+        "Descuento y precio final",
+        "El descuento es el precio inicial multiplicado por la tasa. El precio final es el inicial menos el descuento."
+      ],
+      [
+        "Comparar dos ofertas",
+        "Compara los importes en la misma moneda. Un porcentaje mayor no garantiza un precio final menor cuando cambian los precios iniciales."
+      ],
+      [
+        "Descuentos sucesivos",
+        "Cada descuento se aplica al importe vigente en ese momento. Identifica qué cantidad sirve de referencia en cada paso."
+      ]
+    ]
+  },
+  "bank": {
+    "id": "demo-m1-offers",
+    "version": 1,
+    "mode": "demo",
+    "questions": [
+      {
+        "id": "demo-m1-read",
+        "version": 1,
+        "competency": "interpretacion",
+        "content": "porcentaje-significado",
+        "difficulty": "basica",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "porcentaje": 15
+            },
+            "type": "choice",
+            "prompt": "Una tienda anuncia 15 % de descuento. ¿Qué significa ese porcentaje?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Se descuentan 15 de cada 100 unidades monetarias del precio inicial."
+              },
+              {
+                "id": "b",
+                "text": "El precio final siempre es 15."
+              },
+              {
+                "id": "c",
+                "text": "Se suma 15 % al precio inicial."
+              },
+              {
+                "id": "d",
+                "text": "Se descuentan 15 unidades a cualquier producto."
+              }
+            ],
+            "answer": "a",
+            "feedback": "Un porcentaje representa una parte de cada cien del precio inicial. El descuento depende de ese precio."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "porcentaje": 30
+            },
+            "type": "choice",
+            "prompt": "Una tienda anuncia 30 % de descuento. ¿Qué significa ese porcentaje?",
+            "options": [
+              {
+                "id": "a",
+                "text": "El producto queda al 30 % de su precio."
+              },
+              {
+                "id": "b",
+                "text": "Todas las compras cuestan 30 unidades."
+              },
+              {
+                "id": "c",
+                "text": "Se descuentan 30 de cada 100 unidades monetarias del precio inicial."
+              },
+              {
+                "id": "d",
+                "text": "El precio aumenta 30 %."
+              }
+            ],
+            "answer": "c",
+            "feedback": "Un descuento del 30 % resta 30 de cada 100 del precio inicial; quedan 70 de cada 100."
+          }
+        ]
+      },
+      {
+        "id": "demo-m1-amount",
+        "version": 1,
+        "competency": "formulacion",
+        "content": "importe-descuento",
+        "difficulty": "basica",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "precio": 48000,
+              "porcentaje": 25
+            },
+            "type": "numeric",
+            "prompt": "Una camiseta vale $48.000 y tiene 25 % de descuento. ¿Cuántos pesos se descuentan?",
+            "answer": 12000,
+            "tolerance": 0,
+            "feedback": "25 % = 0,25. Multiplica 48.000 por 0,25: el descuento es $12.000."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "precio": 64000,
+              "porcentaje": 15
+            },
+            "type": "numeric",
+            "prompt": "Una mochila vale $64.000 y tiene 15 % de descuento. ¿Cuántos pesos se descuentan?",
+            "answer": 9600,
+            "tolerance": 0,
+            "feedback": "15 % = 0,15. Multiplica 64.000 por 0,15: el descuento es $9.600."
+          }
+        ]
+      },
+      {
+        "id": "demo-m1-final",
+        "version": 1,
+        "competency": "formulacion",
+        "content": "precio-final",
+        "difficulty": "intermedia",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "precio": 85000,
+              "porcentaje": 20
+            },
+            "type": "numeric",
+            "prompt": "Un artículo cuesta $85.000 antes de un descuento del 20 %. Escribe el precio final en pesos.",
+            "answer": 68000,
+            "tolerance": 0,
+            "feedback": "Se paga el 80 % del precio: 85.000 × 0,80 = $68.000."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "precio": 96000,
+              "porcentaje": 35
+            },
+            "type": "numeric",
+            "prompt": "Un artículo cuesta $96.000 antes de un descuento del 35 %. Escribe el precio final en pesos.",
+            "answer": 62400,
+            "tolerance": 0,
+            "feedback": "Se paga el 65 % del precio: 96.000 × 0,65 = $62.400."
+          }
+        ]
+      },
+      {
+        "id": "demo-m1-compare",
+        "version": 1,
+        "competency": "interpretacion",
+        "content": "comparar-ofertas",
+        "difficulty": "intermedia",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "precio_a": 72000,
+              "descuento_a": 20,
+              "precio_b": 65000,
+              "descuento_b": 10
+            },
+            "type": "choice",
+            "prompt": "Dos tiendas venden el mismo artículo. A: $72.000 con 20 % de descuento. B: $65.000 con 10 % de descuento. ¿En cuál pagarías menos?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tienda A"
+              },
+              {
+                "id": "b",
+                "text": "Tienda B"
+              },
+              {
+                "id": "c",
+                "text": "En ambas se paga lo mismo"
+              },
+              {
+                "id": "d",
+                "text": "No se pueden comparar"
+              }
+            ],
+            "answer": "a",
+            "feedback": "A: 72.000 × 0,80 = 57.600. B: 65.000 × 0,90 = 58.500. La oferta A cuesta menos."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "precio_a": 90000,
+              "descuento_a": 25,
+              "precio_b": 76000,
+              "descuento_b": 15
+            },
+            "type": "choice",
+            "prompt": "Dos tiendas venden el mismo artículo. A: $90.000 con 25 % de descuento. B: $76.000 con 15 % de descuento. ¿En cuál pagarías menos?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tienda A"
+              },
+              {
+                "id": "b",
+                "text": "Tienda B"
+              },
+              {
+                "id": "c",
+                "text": "En ambas se paga lo mismo"
+              },
+              {
+                "id": "d",
+                "text": "No se pueden comparar"
+              }
+            ],
+            "answer": "b",
+            "feedback": "A: 90.000 × 0,75 = 67.500. B: 76.000 × 0,85 = 64.600. La oferta B cuesta menos."
+          }
+        ]
+      },
+      {
+        "id": "demo-m1-claim",
+        "version": 1,
+        "competency": "argumentacion",
+        "content": "justificar-comparacion",
+        "difficulty": "avanzada",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "porcentaje_a": 35,
+              "porcentaje_b": 20
+            },
+            "type": "choice",
+            "prompt": "Una persona afirma: «Un descuento del 35 % siempre ahorra más pesos que uno del 20 %». ¿Qué razonamiento permite evaluar su afirmación?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Es cierto porque 35 es mayor que 20."
+              },
+              {
+                "id": "b",
+                "text": "Depende de los precios iniciales; debemos calcular el ahorro en cada caso."
+              },
+              {
+                "id": "c",
+                "text": "Es falso porque ningún porcentaje puede compararse."
+              },
+              {
+                "id": "d",
+                "text": "Es cierto si los precios finales son iguales."
+              }
+            ],
+            "answer": "b",
+            "feedback": "El ahorro en pesos resulta de multiplicar el precio inicial por la tasa de descuento; con bases distintas, el mayor porcentaje no garantiza mayor ahorro."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "porcentaje_a": 40,
+              "porcentaje_b": 25
+            },
+            "type": "choice",
+            "prompt": "Un vendedor asegura: «Una oferta del 40 % siempre es más barata que otra del 25 %». ¿Cuál es la mejor justificación?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Sí, porque 40 es mayor que 25."
+              },
+              {
+                "id": "b",
+                "text": "No, porque cualquier descuento deja el mismo precio."
+              },
+              {
+                "id": "c",
+                "text": "Depende de los precios originales; hay que comparar los precios finales."
+              },
+              {
+                "id": "d",
+                "text": "Sí, porque los porcentajes no dependen del precio."
+              }
+            ],
+            "answer": "c",
+            "feedback": "El precio final depende tanto del precio inicial como de la tasa. Para decidir, compara los importes que se pagan."
+          }
+        ]
+      },
+      {
+        "id": "demo-m1-successive",
+        "version": 1,
+        "competency": "argumentacion",
+        "content": "descuentos-sucesivos",
+        "difficulty": "avanzada",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "precio": 100000,
+              "primero": 20,
+              "segundo": 10
+            },
+            "type": "choice",
+            "prompt": "Un producto de $100.000 recibe primero un descuento del 20 % y luego otro del 10 % sobre el precio rebajado. ¿Qué afirmación es correcta?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Se paga $70.000 porque los descuentos se suman."
+              },
+              {
+                "id": "b",
+                "text": "Se paga $80.000 porque el segundo descuento no cuenta."
+              },
+              {
+                "id": "c",
+                "text": "Se paga $72.000 porque el segundo descuento se aplica a $80.000."
+              },
+              {
+                "id": "d",
+                "text": "Se paga $90.000 porque solo importa el segundo descuento."
+              }
+            ],
+            "answer": "c",
+            "feedback": "Tras el primer descuento quedan $80.000. El segundo descuenta $8.000 de esa nueva base. Se paga $72.000; no basta sumar porcentajes."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "precio": 120000,
+              "primero": 25,
+              "segundo": 20
+            },
+            "type": "choice",
+            "prompt": "Un producto de $120.000 recibe primero un descuento del 25 % y luego otro del 20 % sobre el precio rebajado. ¿Qué afirmación es correcta?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Se paga $72.000 porque el segundo descuento se calcula sobre $90.000."
+              },
+              {
+                "id": "b",
+                "text": "Se paga $66.000 porque 25 + 20 = 45."
+              },
+              {
+                "id": "c",
+                "text": "Se paga $90.000 porque solo cuenta la primera rebaja."
+              },
+              {
+                "id": "d",
+                "text": "Se paga $96.000 porque solo cuenta la segunda rebaja."
+              }
+            ],
+            "answer": "a",
+            "feedback": "Primero quedan $90.000. El segundo descuento resta $18.000 de esa base: quedan $72.000. El descuento efectivo es 40 %."
+          }
+        ]
+      }
+    ]
+  }
+},
+{
+  "id": "ch-demo-m2-full",
+  "moduleId": "demo-m2-full",
+  "version": 1,
+  "mode": "demo",
+  "status": "published",
+  "title": "Ecuaciones y equivalencia",
+  "blueprint": [
+    {
+      "competency": "interpretacion",
+      "content": "representar-ecuacion",
+      "difficulty": "basica"
+    },
+    {
+      "competency": "formulacion",
+      "content": "ecuacion-un-paso",
+      "difficulty": "basica"
+    },
+    {
+      "competency": "formulacion",
+      "content": "ecuacion-dos-pasos",
+      "difficulty": "intermedia"
+    },
+    {
+      "competency": "interpretacion",
+      "content": "comprobar-solucion",
+      "difficulty": "intermedia"
+    },
+    {
+      "competency": "argumentacion",
+      "content": "equivalencia-ecuaciones",
+      "difficulty": "avanzada"
+    },
+    {
+      "competency": "argumentacion",
+      "content": "ecuacion-dos-miembros",
+      "difficulty": "avanzada"
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "label": "reconocer",
+      "blueprint": [
+        {
+          "competency": "interpretacion",
+          "content": "representar-ecuacion",
+          "difficulty": "basica"
+        },
+        {
+          "competency": "formulacion",
+          "content": "ecuacion-un-paso",
+          "difficulty": "basica"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "aplicar",
+      "blueprint": [
+        {
+          "competency": "formulacion",
+          "content": "ecuacion-dos-pasos",
+          "difficulty": "intermedia"
+        },
+        {
+          "competency": "interpretacion",
+          "content": "comprobar-solucion",
+          "difficulty": "intermedia"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "justificar_transferir",
+      "blueprint": [
+        {
+          "competency": "argumentacion",
+          "content": "equivalencia-ecuaciones",
+          "difficulty": "avanzada"
+        },
+        {
+          "competency": "argumentacion",
+          "content": "ecuacion-dos-miembros",
+          "difficulty": "avanzada"
+        }
+      ]
+    }
+  ],
+  "guide": {
+    "title": "Ecuaciones de primer grado",
+    "topics": [
+      [
+        "La incógnita",
+        "Una letra representa un valor desconocido. Una ecuación expresa la igualdad entre dos expresiones."
+      ],
+      [
+        "Conservar la igualdad",
+        "Aplicar la misma suma, resta, multiplicación o división por un número distinto de cero a ambos miembros conserva las soluciones."
+      ],
+      [
+        "Despejar",
+        "Identifica los términos con la incógnita y las constantes. Usa operaciones equivalentes para aislar la letra."
+      ],
+      [
+        "Comprobar",
+        "Sustituye el valor obtenido en la ecuación original y calcula ambos miembros por separado. Una solución los hace iguales."
+      ]
+    ]
+  },
+  "bank": {
+    "id": "demo-m2-equations",
+    "version": 1,
+    "mode": "demo",
+    "questions": [
+      {
+        "id": "demo-m2-model",
+        "version": 1,
+        "competency": "interpretacion",
+        "content": "representar-ecuacion",
+        "difficulty": "basica",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "a": 3,
+              "b": 8,
+              "c": 29
+            },
+            "type": "choice",
+            "prompt": "Tres cuadernos del mismo precio y un lápiz de $8 (unidades monetarias) cuestan $29 en total. Si x es el precio de cada cuaderno, ¿qué ecuación representa la compra?",
+            "options": [
+              {
+                "id": "a",
+                "text": "3x + 8 = 29"
+              },
+              {
+                "id": "b",
+                "text": "x + 8 = 29"
+              },
+              {
+                "id": "c",
+                "text": "3(x + 8) = 29"
+              },
+              {
+                "id": "d",
+                "text": "8x + 3 = 29"
+              }
+            ],
+            "answer": "a",
+            "feedback": "El costo de tres cuadernos es 3x; al sumar el lápiz, el total es 29."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "a": 4,
+              "b": 6,
+              "c": 38
+            },
+            "type": "choice",
+            "prompt": "Cuatro entradas del mismo precio más un cargo único de $6 cuestan $38. Si x es el precio de una entrada, ¿qué ecuación corresponde?",
+            "options": [
+              {
+                "id": "a",
+                "text": "4(x + 6) = 38"
+              },
+              {
+                "id": "b",
+                "text": "6x + 4 = 38"
+              },
+              {
+                "id": "c",
+                "text": "4x + 6 = 38"
+              },
+              {
+                "id": "d",
+                "text": "x + 6 = 38"
+              }
+            ],
+            "answer": "c",
+            "feedback": "Las cuatro entradas cuestan 4x y el cargo se paga una sola vez: 4x + 6 = 38."
+          }
+        ]
+      },
+      {
+        "id": "demo-m2-solve",
+        "version": 1,
+        "competency": "formulacion",
+        "content": "ecuacion-un-paso",
+        "difficulty": "basica",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "a": 7,
+              "b": 0,
+              "c": 56
+            },
+            "type": "numeric",
+            "prompt": "Encuentra el valor de x que hace verdadera la igualdad 7x = 56.",
+            "answer": 8,
+            "tolerance": 0,
+            "feedback": "Divide ambos miembros entre 7: x = 56 ÷ 7 = 8."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "a": 9,
+              "b": 0,
+              "c": 108
+            },
+            "type": "numeric",
+            "prompt": "Encuentra el valor de x que hace verdadera la igualdad 9x = 108.",
+            "answer": 12,
+            "tolerance": 0,
+            "feedback": "Divide ambos miembros entre 9: x = 108 ÷ 9 = 12."
+          }
+        ]
+      },
+      {
+        "id": "demo-m2-two-step",
+        "version": 1,
+        "competency": "formulacion",
+        "content": "ecuacion-dos-pasos",
+        "difficulty": "intermedia",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "a": 5,
+              "b": 12,
+              "c": 47
+            },
+            "type": "numeric",
+            "prompt": "Resuelve la ecuación representada: 5x + 12 = 47.",
+            "answer": 7,
+            "tolerance": 0,
+            "feedback": "Resta 12 a ambos lados: 5x = 35. Divide entre 5: x = 7."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "a": 4,
+              "b": -9,
+              "c": 23
+            },
+            "type": "numeric",
+            "prompt": "Resuelve la ecuación representada: 4x − 9 = 23.",
+            "answer": 8,
+            "tolerance": 0,
+            "feedback": "Suma 9 a ambos lados: 4x = 32. Divide entre 4: x = 8."
+          }
+        ]
+      },
+      {
+        "id": "demo-m2-check",
+        "version": 1,
+        "competency": "interpretacion",
+        "content": "comprobar-solucion",
+        "difficulty": "intermedia",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "a": 3,
+              "b": 5,
+              "c": 32,
+              "x": 9
+            },
+            "type": "choice",
+            "prompt": "Se propone x = 9 como solución de 3x + 5 = 32. ¿Cuál sustitución permite comprobarla?",
+            "options": [
+              {
+                "id": "a",
+                "text": "3 + 9 + 5 = 32"
+              },
+              {
+                "id": "b",
+                "text": "3 × 9 + 5 = 32"
+              },
+              {
+                "id": "c",
+                "text": "3 × 5 + 9 = 32"
+              },
+              {
+                "id": "d",
+                "text": "9 + 5 = 32"
+              }
+            ],
+            "answer": "b",
+            "feedback": "Sustituye la incógnita por 9: 3 × 9 + 5 = 27 + 5 = 32."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "a": 6,
+              "b": -7,
+              "c": 35,
+              "x": 7
+            },
+            "type": "choice",
+            "prompt": "Se propone x = 7 como solución de 6x − 7 = 35. ¿Cuál sustitución permite comprobarla?",
+            "options": [
+              {
+                "id": "a",
+                "text": "6 − 7 × 7 = 35"
+              },
+              {
+                "id": "b",
+                "text": "7 − 6 = 35"
+              },
+              {
+                "id": "c",
+                "text": "6 × 7 + 7 = 35"
+              },
+              {
+                "id": "d",
+                "text": "6 × 7 − 7 = 35"
+              }
+            ],
+            "answer": "d",
+            "feedback": "Sustituye x por 7: 6 × 7 − 7 = 42 − 7 = 35."
+          }
+        ]
+      },
+      {
+        "id": "demo-m2-justify",
+        "version": 1,
+        "competency": "argumentacion",
+        "content": "equivalencia-ecuaciones",
+        "difficulty": "avanzada",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "a": 5,
+              "b": 15,
+              "c": 45
+            },
+            "type": "choice",
+            "prompt": "Al resolver 5x + 15 = 45, alguien divide ambos miembros entre 5 y escribe x + 15 = 9. ¿Por qué el paso es incorrecto?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Porque dividir entre 5 siempre cambia la solución."
+              },
+              {
+                "id": "b",
+                "text": "Porque debía dividir también el término 15 entre 5."
+              },
+              {
+                "id": "c",
+                "text": "Porque debe sumar 5 al miembro derecho."
+              },
+              {
+                "id": "d",
+                "text": "Porque x debe ser negativo."
+              }
+            ],
+            "answer": "b",
+            "feedback": "Al dividir una suma entre 5 se dividen todos sus términos. La igualdad equivalente es x + 3 = 9."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "a": 4,
+              "b": 12,
+              "c": 36
+            },
+            "type": "choice",
+            "prompt": "Al resolver 4x + 12 = 36, alguien resta 12 solo al miembro izquierdo. ¿Por qué el procedimiento no conserva la igualdad?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Porque debe restar 12 a ambos miembros."
+              },
+              {
+                "id": "b",
+                "text": "Porque restar 12 nunca es válido."
+              },
+              {
+                "id": "c",
+                "text": "Porque el término 4x debe desaparecer."
+              },
+              {
+                "id": "d",
+                "text": "Porque debe cambiar x por 12."
+              }
+            ],
+            "answer": "a",
+            "feedback": "Una transformación conserva la igualdad cuando se aplica la misma operación válida a ambos miembros."
+          }
+        ]
+      },
+      {
+        "id": "demo-m2-compare",
+        "version": 1,
+        "competency": "argumentacion",
+        "content": "ecuacion-dos-miembros",
+        "difficulty": "avanzada",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "a": 5,
+              "b": 4,
+              "c": 2,
+              "d": 25
+            },
+            "type": "choice",
+            "prompt": "Para resolver 5x + 4 = 2x + 25, ¿qué razonamiento identifica la solución correctamente?",
+            "options": [
+              {
+                "id": "a",
+                "text": "5x − 2x = 25 + 4, así que x = 29/3."
+              },
+              {
+                "id": "b",
+                "text": "5x + 2x = 25 − 4, así que x = 3."
+              },
+              {
+                "id": "c",
+                "text": "5x − 2x = 25 − 4, así que x = 7."
+              },
+              {
+                "id": "d",
+                "text": "5x = 2x, así que x = 0."
+              }
+            ],
+            "answer": "c",
+            "feedback": "Resta 2x y 4 a ambos miembros: 3x = 21. Divide entre 3: x = 7."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "a": 6,
+              "b": 3,
+              "c": 2,
+              "d": 35
+            },
+            "type": "choice",
+            "prompt": "Para resolver 6x + 3 = 2x + 35, ¿qué razonamiento identifica la solución correctamente?",
+            "options": [
+              {
+                "id": "a",
+                "text": "6x − 2x = 35 − 3, así que x = 8."
+              },
+              {
+                "id": "b",
+                "text": "6x + 2x = 35 − 3, así que x = 4."
+              },
+              {
+                "id": "c",
+                "text": "6x − 2x = 35 + 3, así que x = 9,5."
+              },
+              {
+                "id": "d",
+                "text": "6x = 2x, así que x = 0."
+              }
+            ],
+            "answer": "a",
+            "feedback": "Resta 2x y 3 a ambos miembros: 4x = 32. Divide entre 4: x = 8."
+          }
+        ]
+      }
+    ]
+  }
+},
+{
+  "id": "ch-demo-m3-full",
+  "moduleId": "demo-m3-full",
+  "version": 1,
+  "mode": "demo",
+  "status": "published",
+  "title": "Funciones y relaciones",
+  "blueprint": [
+    {
+      "competency": "interpretacion",
+      "content": "lectura-tabla",
+      "difficulty": "basica"
+    },
+    {
+      "competency": "formulacion",
+      "content": "evaluar-funcion",
+      "difficulty": "basica"
+    },
+    {
+      "competency": "interpretacion",
+      "content": "regla-desde-tabla",
+      "difficulty": "intermedia"
+    },
+    {
+      "competency": "formulacion",
+      "content": "tasa-constante",
+      "difficulty": "intermedia"
+    },
+    {
+      "competency": "argumentacion",
+      "content": "proporcionalidad",
+      "difficulty": "avanzada"
+    },
+    {
+      "competency": "argumentacion",
+      "content": "comparar-funciones",
+      "difficulty": "avanzada"
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "label": "reconocer",
+      "blueprint": [
+        {
+          "competency": "interpretacion",
+          "content": "lectura-tabla",
+          "difficulty": "basica"
+        },
+        {
+          "competency": "formulacion",
+          "content": "evaluar-funcion",
+          "difficulty": "basica"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "aplicar",
+      "blueprint": [
+        {
+          "competency": "interpretacion",
+          "content": "regla-desde-tabla",
+          "difficulty": "intermedia"
+        },
+        {
+          "competency": "formulacion",
+          "content": "tasa-constante",
+          "difficulty": "intermedia"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "justificar_transferir",
+      "blueprint": [
+        {
+          "competency": "argumentacion",
+          "content": "proporcionalidad",
+          "difficulty": "avanzada"
+        },
+        {
+          "competency": "argumentacion",
+          "content": "comparar-funciones",
+          "difficulty": "avanzada"
+        }
+      ]
+    }
+  ],
+  "guide": {
+    "title": "Relaciones entre cantidades",
+    "topics": [
+      [
+        "Entrada y salida",
+        "Una función asigna una única salida a cada entrada. La tabla, la gráfica y la expresión pueden representar la misma relación."
+      ],
+      [
+        "Cambio constante",
+        "Compara diferencias de salida para incrementos iguales de entrada. El signo de la tasa indica crecimiento o disminución."
+      ],
+      [
+        "Regla lineal afín",
+        "En y = ax + b, a representa la tasa de cambio y b el valor cuando x = 0. Sustituye el valor de entrada para evaluar la regla."
+      ],
+      [
+        "Proporcionalidad y comparación",
+        "Una proporcionalidad directa tiene valor inicial cero. Para comparar dos relaciones, usa el mismo valor de entrada y revisa las unidades."
+      ]
+    ]
+  },
+  "bank": {
+    "id": "demo-m3-functions",
+    "version": 1,
+    "mode": "demo",
+    "questions": [
+      {
+        "id": "demo-m3-table",
+        "version": 1,
+        "competency": "interpretacion",
+        "content": "lectura-tabla",
+        "difficulty": "basica",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "x": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "y": [
+                5,
+                8,
+                11,
+                14
+              ]
+            },
+            "type": "choice",
+            "prompt": "Una planta mide 5, 8, 11 y 14 cm en las semanas 0, 1, 2 y 3, respectivamente. ¿Cuánto aumenta su altura por semana?",
+            "options": [
+              {
+                "id": "a",
+                "text": "5 cm"
+              },
+              {
+                "id": "b",
+                "text": "3 cm"
+              },
+              {
+                "id": "c",
+                "text": "8 cm"
+              },
+              {
+                "id": "d",
+                "text": "14 cm"
+              }
+            ],
+            "answer": "b",
+            "feedback": "Calcula las diferencias entre alturas consecutivas: 8 − 5 = 3, 11 − 8 = 3 y 14 − 11 = 3."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "x": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "y": [
+                12,
+                16,
+                20,
+                24
+              ]
+            },
+            "type": "choice",
+            "prompt": "Un tanque contiene 12, 16, 20 y 24 litros en los minutos 0, 1, 2 y 3, respectivamente. ¿Cuánto aumenta el volumen por minuto?",
+            "options": [
+              {
+                "id": "a",
+                "text": "12 litros"
+              },
+              {
+                "id": "b",
+                "text": "8 litros"
+              },
+              {
+                "id": "c",
+                "text": "24 litros"
+              },
+              {
+                "id": "d",
+                "text": "4 litros"
+              }
+            ],
+            "answer": "d",
+            "feedback": "La diferencia entre valores consecutivos es 4 litros por minuto."
+          }
+        ]
+      },
+      {
+        "id": "demo-m3-evaluate",
+        "version": 1,
+        "competency": "formulacion",
+        "content": "evaluar-funcion",
+        "difficulty": "basica",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "a": 4,
+              "b": 3,
+              "x": 6
+            },
+            "type": "numeric",
+            "prompt": "Una regla asigna a cada número x el valor f(x) = 4x + 3. ¿Cuánto vale f(6)?",
+            "answer": 27,
+            "tolerance": 0,
+            "feedback": "Sustituye x por 6: f(6) = 4 × 6 + 3 = 27."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "a": 3,
+              "b": 7,
+              "x": 5
+            },
+            "type": "numeric",
+            "prompt": "Una regla asigna a cada número x el valor f(x) = 3x + 7. ¿Cuánto vale f(5)?",
+            "answer": 22,
+            "tolerance": 0,
+            "feedback": "Sustituye x por 5: f(5) = 3 × 5 + 7 = 22."
+          }
+        ]
+      },
+      {
+        "id": "demo-m3-rule",
+        "version": 1,
+        "competency": "interpretacion",
+        "content": "regla-desde-tabla",
+        "difficulty": "intermedia",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "x": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "y": [
+                7,
+                9,
+                11,
+                13
+              ],
+              "a": 2,
+              "b": 7
+            },
+            "type": "choice",
+            "prompt": "Para x = 0, 1, 2 y 3, una tabla muestra y = 7, 9, 11 y 13, respectivamente. ¿Qué regla representa la tabla?",
+            "options": [
+              {
+                "id": "a",
+                "text": "y = 7x + 2"
+              },
+              {
+                "id": "b",
+                "text": "y = 2x"
+              },
+              {
+                "id": "c",
+                "text": "y = 2x + 7"
+              },
+              {
+                "id": "d",
+                "text": "y = 7x"
+              }
+            ],
+            "answer": "c",
+            "feedback": "Cuando x = 0, y = 7. Cada aumento unitario de x incrementa y en 2: la regla es y = 2x + 7."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "x": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "y": [
+                10,
+                7,
+                4,
+                1
+              ],
+              "a": -3,
+              "b": 10
+            },
+            "type": "choice",
+            "prompt": "Para x = 0, 1, 2 y 3, una tabla muestra y = 10, 7, 4 y 1, respectivamente. ¿Qué regla representa la tabla?",
+            "options": [
+              {
+                "id": "a",
+                "text": "y = 10 − 3x"
+              },
+              {
+                "id": "b",
+                "text": "y = 3x + 10"
+              },
+              {
+                "id": "c",
+                "text": "y = 10x − 3"
+              },
+              {
+                "id": "d",
+                "text": "y = 3 − 10x"
+              }
+            ],
+            "answer": "a",
+            "feedback": "El valor inicial es 10 y y disminuye 3 por cada unidad de x. La regla es y = 10 − 3x."
+          }
+        ]
+      },
+      {
+        "id": "demo-m3-travel",
+        "version": 1,
+        "competency": "formulacion",
+        "content": "tasa-constante",
+        "difficulty": "intermedia",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "a": 12,
+              "b": 0,
+              "x": 7
+            },
+            "type": "numeric",
+            "prompt": "Una ciclista recorre 12 km por hora a velocidad constante. ¿Cuántos kilómetros recorrerá en 7 horas?",
+            "answer": 84,
+            "tolerance": 0,
+            "feedback": "Distancia = velocidad × tiempo: 12 × 7 = 84 km."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "a": 18,
+              "b": 0,
+              "x": 4
+            },
+            "type": "numeric",
+            "prompt": "Un ciclista recorre 18 km por hora a velocidad constante. ¿Cuántos kilómetros recorrerá en 4 horas?",
+            "answer": 72,
+            "tolerance": 0,
+            "feedback": "Distancia = velocidad × tiempo: 18 × 4 = 72 km."
+          }
+        ]
+      },
+      {
+        "id": "demo-m3-claim",
+        "version": 1,
+        "competency": "argumentacion",
+        "content": "proporcionalidad",
+        "difficulty": "avanzada",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "a": 3,
+              "b": 8
+            },
+            "type": "choice",
+            "prompt": "Un parque cobra una entrada fija de 8 unidades monetarias y 3 por cada actividad. Alguien dice que duplicar las actividades siempre duplica el costo total. ¿Qué justificación es correcta?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Sí, porque cada actividad cuesta 3."
+              },
+              {
+                "id": "b",
+                "text": "No, porque el cobro fijo se paga una sola vez."
+              },
+              {
+                "id": "c",
+                "text": "Sí, porque el costo fijo también se duplica."
+              },
+              {
+                "id": "d",
+                "text": "No, porque las actividades no tienen costo."
+              }
+            ],
+            "answer": "b",
+            "feedback": "La regla es C(x) = 8 + 3x. El término fijo impide la proporcionalidad directa: por ejemplo, C(1) = 11 y C(2) = 14."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "a": 4,
+              "b": 6
+            },
+            "type": "choice",
+            "prompt": "Un servicio cobra 6 unidades monetarias fijas y 4 por cada uso. Se afirma que triplicar los usos triplica el costo. ¿Cuál razonamiento es válido?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Sí, todos los costos aumentan proporcionalmente."
+              },
+              {
+                "id": "b",
+                "text": "No, porque el costo por uso disminuye."
+              },
+              {
+                "id": "c",
+                "text": "No, porque el valor fijo permanece igual."
+              },
+              {
+                "id": "d",
+                "text": "Sí, porque el valor inicial es cero."
+              }
+            ],
+            "answer": "c",
+            "feedback": "La regla C(x) = 6 + 4x incluye un cobro fijo no nulo. C(1) = 10 y C(3) = 18, no 30."
+          }
+        ]
+      },
+      {
+        "id": "demo-m3-compare",
+        "version": 1,
+        "competency": "argumentacion",
+        "content": "comparar-funciones",
+        "difficulty": "avanzada",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "a": 2,
+              "b": 10,
+              "c": 4,
+              "d": 2,
+              "x": 6
+            },
+            "type": "choice",
+            "prompt": "Dos servicios tienen costos A(x) = 10 + 2x y B(x) = 2 + 4x. ¿Cuál afirmación es correcta para 6 usos?",
+            "options": [
+              {
+                "id": "a",
+                "text": "A cuesta 22 y B 26, por eso A conviene."
+              },
+              {
+                "id": "b",
+                "text": "B conviene porque su costo fijo es menor."
+              },
+              {
+                "id": "c",
+                "text": "A cuesta 12 y B 6."
+              },
+              {
+                "id": "d",
+                "text": "Ambos cuestan lo mismo porque tienen 6 usos."
+              }
+            ],
+            "answer": "a",
+            "feedback": "Para 6 usos, A(6) = 22 y B(6) = 26. El costo fijo por sí solo no determina cuál es menor."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "a": 3,
+              "b": 5,
+              "c": 1,
+              "d": 15,
+              "x": 7
+            },
+            "type": "choice",
+            "prompt": "Dos servicios tienen costos A(x) = 5 + 3x y B(x) = 15 + x. ¿Cuál afirmación es correcta para 7 usos?",
+            "options": [
+              {
+                "id": "a",
+                "text": "A conviene porque 5 es menor que 15."
+              },
+              {
+                "id": "b",
+                "text": "A cuesta 21 y B cuesta 7."
+              },
+              {
+                "id": "c",
+                "text": "Ambos cuestan 26."
+              },
+              {
+                "id": "d",
+                "text": "B cuesta 22 y A 26, por eso B conviene."
+              }
+            ],
+            "answer": "d",
+            "feedback": "A(7) = 5 + 21 = 26; B(7) = 15 + 7 = 22. Compara valores para la misma cantidad de usos."
+          }
+        ]
+      }
+    ]
+  }
+},
+{
+  "id": "ch-demo-m4-full",
+  "moduleId": "demo-m4-full",
+  "version": 1,
+  "mode": "demo",
+  "status": "published",
+  "title": "Áreas y perímetros",
+  "blueprint": [
+    {
+      "competency": "interpretacion",
+      "content": "magnitudes",
+      "difficulty": "basica"
+    },
+    {
+      "competency": "formulacion",
+      "content": "perimetro",
+      "difficulty": "basica"
+    },
+    {
+      "competency": "interpretacion",
+      "content": "area-compuesta",
+      "difficulty": "intermedia"
+    },
+    {
+      "competency": "formulacion",
+      "content": "area-triangulo",
+      "difficulty": "intermedia"
+    },
+    {
+      "competency": "argumentacion",
+      "content": "escalamiento",
+      "difficulty": "avanzada"
+    },
+    {
+      "competency": "argumentacion",
+      "content": "comparar-rectangulos",
+      "difficulty": "avanzada"
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "label": "reconocer",
+      "blueprint": [
+        {
+          "competency": "interpretacion",
+          "content": "magnitudes",
+          "difficulty": "basica"
+        },
+        {
+          "competency": "formulacion",
+          "content": "perimetro",
+          "difficulty": "basica"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "aplicar",
+      "blueprint": [
+        {
+          "competency": "interpretacion",
+          "content": "area-compuesta",
+          "difficulty": "intermedia"
+        },
+        {
+          "competency": "formulacion",
+          "content": "area-triangulo",
+          "difficulty": "intermedia"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "justificar_transferir",
+      "blueprint": [
+        {
+          "competency": "argumentacion",
+          "content": "escalamiento",
+          "difficulty": "avanzada"
+        },
+        {
+          "competency": "argumentacion",
+          "content": "comparar-rectangulos",
+          "difficulty": "avanzada"
+        }
+      ]
+    }
+  ],
+  "guide": {
+    "title": "Medir formas",
+    "topics": [
+      [
+        "Borde y superficie",
+        "El perímetro mide el contorno en unidades de longitud; el área mide una superficie en unidades cuadradas."
+      ],
+      [
+        "Rectángulos y triángulos",
+        "Para un rectángulo, A = largo × ancho y P = 2 × (largo + ancho). Para un triángulo, A = base × altura perpendicular ÷ 2."
+      ],
+      [
+        "Figuras compuestas",
+        "Divide una figura en regiones conocidas sin superponerlas. Suma áreas de regiones que forman la figura y resta las que se retiran."
+      ],
+      [
+        "Cambios de escala",
+        "Distingue la suma de longitudes del producto de longitudes. Para comparar figuras, calcula la magnitud solicitada con las mismas unidades."
+      ]
+    ]
+  },
+  "bank": {
+    "id": "demo-m4-geometry",
+    "version": 1,
+    "mode": "demo",
+    "questions": [
+      {
+        "id": "demo-m4-magnitudes",
+        "version": 1,
+        "competency": "interpretacion",
+        "content": "magnitudes",
+        "difficulty": "basica",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "largo": 11,
+              "ancho": 4
+            },
+            "type": "choice",
+            "prompt": "Se quiere rodear con cinta un cartel rectangular de 11 cm por 4 cm. ¿Qué magnitud permite determinar la longitud de cinta?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Área en cm²"
+              },
+              {
+                "id": "b",
+                "text": "Perímetro en cm"
+              },
+              {
+                "id": "c",
+                "text": "Volumen en cm³"
+              },
+              {
+                "id": "d",
+                "text": "Área en cm"
+              }
+            ],
+            "answer": "b",
+            "feedback": "La cinta recorre el borde del cartel. El perímetro mide esa longitud en centímetros."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "largo": 13,
+              "ancho": 5
+            },
+            "type": "choice",
+            "prompt": "Se quiere cubrir completamente la superficie de una placa rectangular de 13 cm por 5 cm. ¿Qué magnitud se necesita?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Perímetro en cm"
+              },
+              {
+                "id": "b",
+                "text": "Volumen en cm³"
+              },
+              {
+                "id": "c",
+                "text": "Perímetro en cm²"
+              },
+              {
+                "id": "d",
+                "text": "Área en cm²"
+              }
+            ],
+            "answer": "d",
+            "feedback": "Cubrir una superficie requiere medir el área, expresada en unidades cuadradas."
+          }
+        ]
+      },
+      {
+        "id": "demo-m4-perimetro",
+        "version": 1,
+        "competency": "formulacion",
+        "content": "perimetro",
+        "difficulty": "basica",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "largo": 14,
+              "ancho": 6
+            },
+            "type": "numeric",
+            "prompt": "Un marco rectangular mide 14 cm de largo y 6 cm de ancho. ¿Cuál es su perímetro en cm?",
+            "answer": 40,
+            "tolerance": 0,
+            "feedback": "Suma los cuatro lados: 14 + 6 + 14 + 6 = 40 cm."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "largo": 17,
+              "ancho": 8
+            },
+            "type": "numeric",
+            "prompt": "Una tarjeta rectangular mide 17 cm de largo y 8 cm de ancho. ¿Cuál es su perímetro en cm?",
+            "answer": 50,
+            "tolerance": 0,
+            "feedback": "Los lados opuestos son iguales. P = 2 × (17 + 8) = 50 cm."
+          }
+        ]
+      },
+      {
+        "id": "demo-m4-area-compuesta",
+        "version": 1,
+        "competency": "interpretacion",
+        "content": "area-compuesta",
+        "difficulty": "intermedia",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "largo": 15,
+              "ancho": 9,
+              "recorte_largo": 4,
+              "recorte_ancho": 3
+            },
+            "type": "choice",
+            "prompt": "Un panel rectangular de 15 m por 9 m tiene un recorte rectangular de 4 m por 3 m en una esquina. ¿Qué expresión representa el área restante?",
+            "options": [
+              {
+                "id": "a",
+                "text": "15 × 9 + 4 × 3"
+              },
+              {
+                "id": "b",
+                "text": "2 × (15 + 9) − 4 × 3"
+              },
+              {
+                "id": "c",
+                "text": "15 × 9 − 4 × 3"
+              },
+              {
+                "id": "d",
+                "text": "(15 − 4) × (9 − 3)"
+              }
+            ],
+            "answer": "c",
+            "feedback": "El recorte elimina una parte de la superficie original. Resta el área del rectángulo pequeño al área del grande."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "largo": 18,
+              "ancho": 10,
+              "recorte_largo": 5,
+              "recorte_ancho": 4
+            },
+            "type": "choice",
+            "prompt": "Una lámina de 18 m por 10 m pierde un rectángulo de 5 m por 4 m en una esquina. ¿Qué expresión representa el área que queda?",
+            "options": [
+              {
+                "id": "a",
+                "text": "18 × 10 − 5 × 4"
+              },
+              {
+                "id": "b",
+                "text": "18 × 10 + 5 × 4"
+              },
+              {
+                "id": "c",
+                "text": "2 × (18 + 10)"
+              },
+              {
+                "id": "d",
+                "text": "(18 − 5) × (10 − 4)"
+              }
+            ],
+            "answer": "a",
+            "feedback": "El área restante se obtiene restando el área retirada del área original, no reduciendo ambos lados del rectángulo completo."
+          }
+        ]
+      },
+      {
+        "id": "demo-m4-area-triangulo",
+        "version": 1,
+        "competency": "formulacion",
+        "content": "area-triangulo",
+        "difficulty": "intermedia",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "base": 14,
+              "altura": 9
+            },
+            "type": "numeric",
+            "prompt": "Una pieza triangular tiene base de 14 cm y altura perpendicular de 9 cm. ¿Cuál es su área en cm²?",
+            "answer": 63,
+            "tolerance": 0,
+            "feedback": "El área triangular es base × altura ÷ 2: 14 × 9 ÷ 2 = 63 cm²."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "base": 16,
+              "altura": 11
+            },
+            "type": "numeric",
+            "prompt": "Una bandera triangular tiene base de 16 cm y altura perpendicular de 11 cm. ¿Cuál es su área en cm²?",
+            "answer": 88,
+            "tolerance": 0,
+            "feedback": "El área triangular es base × altura ÷ 2: 16 × 11 ÷ 2 = 88 cm²."
+          }
+        ]
+      },
+      {
+        "id": "demo-m4-escalamiento",
+        "version": 1,
+        "competency": "argumentacion",
+        "content": "escalamiento",
+        "difficulty": "avanzada",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "factor": 3
+            },
+            "type": "choice",
+            "prompt": "Se triplican las dos dimensiones de un rectángulo. Una estudiante afirma que su área también se triplica. ¿Cuál explicación es válida?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tiene razón porque solo importa el largo."
+              },
+              {
+                "id": "b",
+                "text": "El área se multiplica por 6, porque se suman los factores."
+              },
+              {
+                "id": "c",
+                "text": "El área no cambia si la forma es igual."
+              },
+              {
+                "id": "d",
+                "text": "El área se multiplica por 9, porque ambos lados se multiplican por 3."
+              }
+            ],
+            "answer": "d",
+            "feedback": "Si cada lado se multiplica por 3, el producto de sus dimensiones se multiplica por 3 × 3 = 9."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "factor": 4
+            },
+            "type": "choice",
+            "prompt": "Se cuadruplican las dos dimensiones de un rectángulo. Se afirma que su perímetro y su área aumentan por el mismo factor. ¿Cuál explicación es válida?",
+            "options": [
+              {
+                "id": "a",
+                "text": "El perímetro se multiplica por 4 y el área por 16."
+              },
+              {
+                "id": "b",
+                "text": "Ambos se multiplican por 16."
+              },
+              {
+                "id": "c",
+                "text": "Ambos se multiplican por 4."
+              },
+              {
+                "id": "d",
+                "text": "El perímetro se multiplica por 16 y el área por 4."
+              }
+            ],
+            "answer": "a",
+            "feedback": "El perímetro suma longitudes que se multiplican por 4. El área multiplica dos longitudes, por lo que su factor es 4 × 4 = 16."
+          }
+        ]
+      },
+      {
+        "id": "demo-m4-comparar-rectangulos",
+        "version": 1,
+        "competency": "argumentacion",
+        "content": "comparar-rectangulos",
+        "difficulty": "avanzada",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "largo_a": 12,
+              "ancho_a": 4,
+              "largo_b": 9,
+              "ancho_b": 7
+            },
+            "type": "choice",
+            "prompt": "Dos espacios rectangulares A (12 m × 4 m) y B (9 m × 7 m) usan la misma longitud de cerca. ¿Cuál afirmación compara correctamente sus superficies?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Son iguales porque los perímetros son iguales."
+              },
+              {
+                "id": "b",
+                "text": "B tiene mayor área: 63 m² frente a 48 m²."
+              },
+              {
+                "id": "c",
+                "text": "A tiene mayor área porque tiene el lado más largo."
+              },
+              {
+                "id": "d",
+                "text": "B ocupa menos superficie porque su largo es menor."
+              }
+            ],
+            "answer": "b",
+            "feedback": "Ambos perímetros son 32 m. Sus áreas son 48 m² y 63 m², respectivamente. Igual perímetro no implica igual área."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "largo_a": 10,
+              "ancho_a": 6,
+              "largo_b": 13,
+              "ancho_b": 3
+            },
+            "type": "choice",
+            "prompt": "Dos jardines rectangulares A (10 m × 6 m) y B (13 m × 3 m) tienen el mismo perímetro. ¿Cuál afirmación es válida?",
+            "options": [
+              {
+                "id": "a",
+                "text": "B tiene mayor área porque su largo es mayor."
+              },
+              {
+                "id": "b",
+                "text": "Tienen la misma área, porque los perímetros coinciden."
+              },
+              {
+                "id": "c",
+                "text": "A tiene mayor área: 60 m² frente a 39 m²."
+              },
+              {
+                "id": "d",
+                "text": "A tiene menor área porque su ancho es mayor."
+              }
+            ],
+            "answer": "c",
+            "feedback": "Los perímetros son 32 m, pero A tiene 10 × 6 = 60 m² y B tiene 13 × 3 = 39 m²."
+          }
+        ]
+      }
+    ]
+  }
+},
+{
+  "id": "ch-demo-m5-full",
+  "moduleId": "demo-m5-full",
+  "version": 1,
+  "mode": "demo",
+  "status": "published",
+  "title": "Estadística y probabilidad",
+  "blueprint": [
+    {
+      "competency": "interpretacion",
+      "content": "lectura-barras",
+      "difficulty": "basica"
+    },
+    {
+      "competency": "interpretacion",
+      "content": "espacio-muestral",
+      "difficulty": "basica"
+    },
+    {
+      "competency": "formulacion",
+      "content": "media-aritmetica",
+      "difficulty": "intermedia"
+    },
+    {
+      "competency": "formulacion",
+      "content": "probabilidad-simple",
+      "difficulty": "intermedia"
+    },
+    {
+      "competency": "argumentacion",
+      "content": "interpretar-media",
+      "difficulty": "avanzada"
+    },
+    {
+      "competency": "argumentacion",
+      "content": "azar-no-certeza",
+      "difficulty": "avanzada"
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "label": "reconocer",
+      "blueprint": [
+        {
+          "competency": "interpretacion",
+          "content": "lectura-barras",
+          "difficulty": "basica"
+        },
+        {
+          "competency": "interpretacion",
+          "content": "espacio-muestral",
+          "difficulty": "basica"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "aplicar",
+      "blueprint": [
+        {
+          "competency": "formulacion",
+          "content": "media-aritmetica",
+          "difficulty": "intermedia"
+        },
+        {
+          "competency": "formulacion",
+          "content": "probabilidad-simple",
+          "difficulty": "intermedia"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "justificar_transferir",
+      "blueprint": [
+        {
+          "competency": "argumentacion",
+          "content": "interpretar-media",
+          "difficulty": "avanzada"
+        },
+        {
+          "competency": "argumentacion",
+          "content": "azar-no-certeza",
+          "difficulty": "avanzada"
+        }
+      ]
+    }
+  ],
+  "guide": {
+    "title": "Datos y azar",
+    "topics": [
+      [
+        "Lectura de datos",
+        "Comprueba qué representa cada categoría, qué unidad se usa y cómo se compara la altura de las barras. Cada observación contribuye al conjunto."
+      ],
+      [
+        "Media aritmética",
+        "Suma las observaciones y divide entre su cantidad. La media resume el conjunto, pero no describe todos sus valores ni su dispersión."
+      ],
+      [
+        "Probabilidad simple",
+        "Si cada resultado individual es igualmente probable, divide los casos favorables entre el total de casos posibles. Puedes representar la probabilidad como fracción, decimal o porcentaje."
+      ],
+      [
+        "Azar e incertidumbre",
+        "La probabilidad está entre 0 (imposible) y 1 (seguro). Una posibilidad más frecuente no es necesariamente segura. Distingue lo que indican los datos de lo que se puede afirmar con certeza."
+      ]
+    ]
+  },
+  "bank": {
+    "id": "demo-m5-statistics",
+    "version": 1,
+    "mode": "demo",
+    "questions": [
+      {
+        "id": "demo-m5-lectura-barras",
+        "version": 1,
+        "competency": "interpretacion",
+        "content": "lectura-barras",
+        "difficulty": "basica",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "datos": [
+                6,
+                11,
+                9,
+                4
+              ]
+            },
+            "type": "choice",
+            "prompt": "En cuatro rondas de un juego se obtuvieron 6, 11, 9 y 4 puntos. ¿En qué ronda se registró el mayor puntaje?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Ronda 1"
+              },
+              {
+                "id": "b",
+                "text": "Ronda 2"
+              },
+              {
+                "id": "c",
+                "text": "Ronda 3"
+              },
+              {
+                "id": "d",
+                "text": "Ronda 4"
+              }
+            ],
+            "answer": "b",
+            "feedback": "El valor máximo es 11, correspondiente a la segunda ronda."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "datos": [
+                10,
+                7,
+                5,
+                13
+              ]
+            },
+            "type": "choice",
+            "prompt": "En cuatro rondas se obtuvieron 10, 7, 5 y 13 puntos. ¿En qué ronda se registró el mayor puntaje?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Ronda 1"
+              },
+              {
+                "id": "b",
+                "text": "Ronda 2"
+              },
+              {
+                "id": "c",
+                "text": "Ronda 3"
+              },
+              {
+                "id": "d",
+                "text": "Ronda 4"
+              }
+            ],
+            "answer": "d",
+            "feedback": "El valor máximo es 13, correspondiente a la cuarta ronda."
+          }
+        ]
+      },
+      {
+        "id": "demo-m5-espacio-muestral",
+        "version": 1,
+        "competency": "interpretacion",
+        "content": "espacio-muestral",
+        "difficulty": "basica",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "favorables": 7,
+              "otros": 9
+            },
+            "type": "numeric",
+            "prompt": "Una caja contiene 7 tarjetas con círculo y 9 con estrella. Se elige una tarjeta al azar; todas son igualmente probables. ¿Cuántas tarjetas individuales podrían salir?",
+            "answer": 16,
+            "tolerance": 0,
+            "feedback": "El total de casos posibles individuales es 7 + 9 = 16."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "favorables": 8,
+              "otros": 5
+            },
+            "type": "numeric",
+            "prompt": "Una caja contiene 8 tarjetas con triángulo y 5 con cuadrado. Se extrae una tarjeta al azar, todas igualmente probables. ¿Cuántas tarjetas individuales podrían salir?",
+            "answer": 13,
+            "tolerance": 0,
+            "feedback": "Cuenta todas las tarjetas, sin importar su figura: 8 + 5 = 13."
+          }
+        ]
+      },
+      {
+        "id": "demo-m5-media-aritmetica",
+        "version": 1,
+        "competency": "formulacion",
+        "content": "media-aritmetica",
+        "difficulty": "intermedia",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "datos": [
+                8,
+                12,
+                15,
+                17
+              ]
+            },
+            "type": "numeric",
+            "prompt": "Un jugador obtiene 8, 12, 15 y 17 puntos en cuatro rondas. ¿Cuál es su media aritmética de puntos por ronda?",
+            "answer": 13,
+            "tolerance": 0,
+            "feedback": "Suma los puntajes: 8 + 12 + 15 + 17 = 52. Divide entre 4: la media es 13."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "datos": [
+                9,
+                13,
+                16,
+                18
+              ]
+            },
+            "type": "numeric",
+            "prompt": "Una jugadora obtiene 9, 13, 16 y 18 puntos en cuatro rondas. ¿Cuál es su media aritmética de puntos por ronda?",
+            "answer": 14,
+            "tolerance": 0,
+            "feedback": "Suma los puntajes: 9 + 13 + 16 + 18 = 56. Divide entre 4: la media es 14."
+          }
+        ]
+      },
+      {
+        "id": "demo-m5-probabilidad-simple",
+        "version": 1,
+        "competency": "formulacion",
+        "content": "probabilidad-simple",
+        "difficulty": "intermedia",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "favorables": 5,
+              "otros": 7
+            },
+            "type": "choice",
+            "prompt": "Una ruleta tiene 12 sectores de igual tamaño: 5 marcados con sol y 7 con luna. ¿Cuál es la probabilidad de obtener sol?",
+            "options": [
+              {
+                "id": "a",
+                "text": "7/12"
+              },
+              {
+                "id": "b",
+                "text": "5/7"
+              },
+              {
+                "id": "c",
+                "text": "5/12"
+              },
+              {
+                "id": "d",
+                "text": "12/5"
+              }
+            ],
+            "answer": "c",
+            "feedback": "Hay 5 resultados favorables de 12 igualmente probables: P(sol) = 5/12."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "favorables": 7,
+              "otros": 8
+            },
+            "type": "choice",
+            "prompt": "Una ruleta tiene 15 sectores de igual tamaño: 7 marcados con estrella y 8 con nube. ¿Cuál es la probabilidad de obtener estrella?",
+            "options": [
+              {
+                "id": "a",
+                "text": "7/15"
+              },
+              {
+                "id": "b",
+                "text": "8/15"
+              },
+              {
+                "id": "c",
+                "text": "7/8"
+              },
+              {
+                "id": "d",
+                "text": "15/7"
+              }
+            ],
+            "answer": "a",
+            "feedback": "Hay 7 sectores favorables de 15 posibles. La probabilidad es 7/15."
+          }
+        ]
+      },
+      {
+        "id": "demo-m5-interpretar-media",
+        "version": 1,
+        "competency": "argumentacion",
+        "content": "interpretar-media",
+        "difficulty": "avanzada",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "datos_a": [
+                4,
+                16
+              ],
+              "datos_b": [
+                9,
+                11
+              ]
+            },
+            "type": "choice",
+            "prompt": "En dos rondas, A obtuvo 4 y 16 puntos; B obtuvo 9 y 11. Se afirma que, por tener la misma media, ambos tuvieron un desempeño idéntico en cada ronda. ¿Cuál explicación es válida?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Es cierto, porque ambas sumas son iguales."
+              },
+              {
+                "id": "b",
+                "text": "Es falso: la media coincide, pero los puntajes individuales difieren."
+              },
+              {
+                "id": "c",
+                "text": "Es cierto, porque ambos jugaron dos rondas."
+              },
+              {
+                "id": "d",
+                "text": "Es falso, porque A tiene una media mayor."
+              }
+            ],
+            "answer": "b",
+            "feedback": "Ambas medias son 10, pero los puntajes de cada ronda son distintos. La media no describe toda la variabilidad."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "datos_a": [
+                3,
+                21
+              ],
+              "datos_b": [
+                10,
+                14
+              ]
+            },
+            "type": "choice",
+            "prompt": "En dos rondas, A obtuvo 3 y 21 puntos; B obtuvo 10 y 14. Una persona dice que A necesariamente tiene la media mayor porque obtuvo el puntaje máximo. ¿Qué explicación es válida?",
+            "options": [
+              {
+                "id": "a",
+                "text": "A tiene mayor media porque 21 es el máximo."
+              },
+              {
+                "id": "b",
+                "text": "No se pueden comparar dos rondas."
+              },
+              {
+                "id": "c",
+                "text": "B tiene mayor media porque sus puntajes son más cercanos."
+              },
+              {
+                "id": "d",
+                "text": "Ambas medias son 12; el puntaje máximo no determina por sí solo la media."
+              }
+            ],
+            "answer": "d",
+            "feedback": "Las dos sumas son 24 y ambos tienen dos observaciones. Sus medias son 12, aunque los máximos sean diferentes."
+          }
+        ]
+      },
+      {
+        "id": "demo-m5-azar-no-certeza",
+        "version": 1,
+        "competency": "argumentacion",
+        "content": "azar-no-certeza",
+        "difficulty": "avanzada",
+        "variants": [
+          {
+            "id": "a",
+            "parameters": {
+              "favorables": 11,
+              "otros": 4
+            },
+            "type": "choice",
+            "prompt": "En una bolsa hay 11 fichas moradas y 4 blancas, todas igualmente probables. Un compañero afirma que la primera ficha extraída será morada con seguridad. ¿Qué razonamiento es válido?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Es falso: también puede salir cualquiera de las cuatro fichas blancas."
+              },
+              {
+                "id": "b",
+                "text": "Es cierto: el color más frecuente siempre sale primero."
+              },
+              {
+                "id": "c",
+                "text": "Es falso: ambos colores tienen igual probabilidad."
+              },
+              {
+                "id": "d",
+                "text": "Es cierto: sacar al azar elimina la incertidumbre."
+              }
+            ],
+            "answer": "a",
+            "feedback": "La probabilidad de morada es 11/15, menor que 1. Todavía hay cuatro resultados en los que sale blanca."
+          },
+          {
+            "id": "b",
+            "parameters": {
+              "favorables": 13,
+              "otros": 2
+            },
+            "type": "choice",
+            "prompt": "Una caja contiene 13 fichas negras y 2 naranjas, todas igualmente probables. Alguien dice que obtener una naranja es imposible porque hay pocas. ¿Cuál explicación es válida?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Es imposible, porque las negras son mayoría."
+              },
+              {
+                "id": "b",
+                "text": "Es seguro, porque las naranjas son minoría."
+              },
+              {
+                "id": "c",
+                "text": "Es posible: hay dos casos favorables de quince, aunque sea menos probable."
+              },
+              {
+                "id": "d",
+                "text": "Es igual de probable obtener cualquiera de los dos colores."
+              }
+            ],
+            "answer": "c",
+            "feedback": "La probabilidad de naranja es 2/15, mayor que cero y menor que la de negra. Menos probable no equivale a imposible."
+          }
+        ]
+      }
+    ]
+  }
+}
+]

@@ -15,3 +15,7 @@ Para v0.3.0, el investigador confirmó el funcionamiento del panel administrativ
 Supabase es la fuente principal de los intentos y el navegador conserva un respaldo en IndexedDB. Los intentos de demostración corresponden a la verificación técnica. Las exportaciones y la información identificable se mantienen fuera de GitHub.
 
 SIGMA se destina a demostración técnica. La intervención con estudiantes y la evaluación de impacto requieren validaciones adicionales.
+
+## Incremento 022 · Seguimiento de resultados
+
+Se preparó localmente el panel administrativo para consultar la evidencia académica y de aprendizaje autónomo almacenada en Supabase. El reporte separa demostración y piloto, incluye participantes sin intentos y distingue declaraciones, actividad e indicadores matemáticos. Las estadísticas descriptivas indican su denominador y distinguen ausencia de datos de cero. Los siete CSV conservan trazabilidad por pregunta y versión. La exportación administrativa requiere un permiso global adicional y deja constancia en auditoría. Queda pendiente la activación y verificación en Supabase. Véase la [guía del incremento 022](INCREMENTO-022-RESULTADOS.md).

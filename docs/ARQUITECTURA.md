@@ -11,8 +11,15 @@
 - CSV UTF-8 con BOM, separado por comas, una fila por respuesta. Incluye modo, código, ID único de intento, módulo, reto, versión de banco, timestamps UTC, pregunta, competencia, respuesta, acierto, tiempo transcurrido de respuesta en ms y XP. El tiempo incluye distracciones y no equivale a tiempo activo de estudio. Se neutralizan prefijos de fórmula en valores de texto.
 - XP provisional: 10 por acierto; nivel = 1 + parte entera de XP/50. Se incluyen repeticiones; el XP no es una medida de impacto. Para análisis del piloto definir reglas de intentos, instrumentos, línea base y evaluación final con TILG.
 - Ruta: cinco posiciones previstas, solo una habilitada como demo. No se inventan los títulos de los módulos pedagógicos restantes.
+- La vista de aprendizaje usa `js/ui/learning.js` para presentar la ruta, el resumen y las competencias. La racha se deriva de las fechas locales de intentos completos y cuenta días consecutivos desde hoy o ayer. El indicador se calcula al mostrar la ruta y los intentos siguen siendo su única fuente.
+- El [ADR 0004](adr/0004-versioned-question-banks.md) define la selección por competencia, contenido y dificultad, las variantes de demostración y la evidencia registrada por pregunta.
+- El [incremento 009](INCREMENTO-009-BANCO.md) adapta los borradores piloto al motor y mantiene su catálogo bloqueado durante la revisión. Las exposiciones previas orientan la selección de variantes y el tipo de intento se conserva en la evidencia.
+- El [ADR 0005](adr/0005-learning-autonomy.md) define la infraestructura de sesiones para objetivos, planificación, autoevaluación y reflexión, con eventos separados de los resultados matemáticos.
+- El [ADR 0006](adr/0006-learning-microinteractions.md) establece los hitos del primer recorrido y la persistencia de microinteracciones independientes.
 
 ## Flujo
+
+Las preferencias visuales se cargan tras verificar la identidad y se sincronizan por UUID en un almacén independiente. El [ADR 0003](adr/0003-user-preferences.md) describe el contrato para futuras vistas.
 
 `index.html` → `app.js` → `identity.js` → Supabase Auth y RPC de sesión. La ruta académica carga el banco, `engine.js`, `storage.js`, `sync.js` y `csv.js`. La interfaz administrativa se carga después de autenticar y usa RPC autorizadas y Edge Functions para el alta y el restablecimiento en Auth.
 
@@ -35,7 +42,7 @@ Las políticas RLS autorizan el acceso académico en el servidor. El cliente sin
 
 ## Siguientes componentes
 
-1. Objetivos por sesión, registro de planificación, autoevaluación y autorreflexión, prompts IA externa sin identificadores. Definir su esquema de datos.
+1. Integrar los controles de objetivos, planificación, autoevaluación y autorreflexión con la infraestructura de sesiones. Definir el flujo de prompts para IA externa sin identificadores.
 2. Cinco bancos y ruta final conforme a TILG; códigos piloto habilitados exclusivamente con material aprobado.
 3. Checkpoints persistentes, panel de seguimiento, importación y consolidación de CSV.
 4. Ensayo técnico en dispositivos reales, exportaciones de respaldo y congelación de versión antes de la intervención.
