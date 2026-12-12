@@ -11,13 +11,14 @@ serve(async (req, body, reply) => {
     const { browser, service } = clients(token);
     const verified = await browser.auth.getUser(token);
     if (verified.error || !verified.data.user) return reply(401, { error: 'La sesión no es válida.' });
+    // PostgreSQL checks permissions and the live session at reservation, claim and completion.
     const reservation = await browser.rpc('sigma_auth_begin', {
         p_id: id, p_operation: operation,
         p_data: { code: body.code, email: body.email, mode: body.mode, target: body.target, reason: body.reason },
     });
     if (reservation.error || !reservation.data) {
         const status = reservation.error?.code === '42501' ? 403 : reservation.error?.code === '23505' ? 409 : 400;
-        return reply(status, { error: status === 403 ? 'Se requiere MFA y autorización vigente.' :
+        return reply(status, { error: status === 403 ? 'Se requiere una sesión administrativa autorizada y permiso vigente.' :
             status === 409 ? 'El código, correo o solicitud están en conflicto.' : 'Verifica los datos de la solicitud.' });
     }
     const requestId = reservation.data;

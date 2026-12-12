@@ -1,0 +1,64 @@
+/* Scenario palette changes the map only. No node, progression or shell changes. */
+:root {
+  --route-sky: #f5f1fb; --route-glow: #eee7fb; --route-hill: #e3d6f466;
+  --route-edge: #7250a8; --route-start: #c9b6ed; --route-middle: #a78adf; --route-end: #8764c5;
+  --route-decoration-a: "Δ"; --route-decoration-b: "%";
+  --route-decor-bg: #e8defa; --route-decor-ink: #6940b7; --route-decor-shadow: #b9a6d8;
+}
+:root[data-color-mode="dark"] {
+  --route-sky: #252033; --route-glow: #2c2440; --route-hill: #40335888;
+  --route-edge: #5c448e; --route-start: #a892de; --route-middle: #9070cc; --route-end: #7457ab;
+  --route-decor-bg: #46365e; --route-decor-ink: #e3ccff; --route-decor-shadow: #302545;
+}
+:root[data-route-theme="nature"] {
+  --route-sky: #e8f1e4; --route-glow: #e0edda; --route-hill: #c1d9ad99;
+  --route-edge: #527b48; --route-start: #b5d3a1; --route-middle: #94b781; --route-end: #79a66d;
+  --route-decoration-a: "▲"; --route-decoration-b: "◆";
+  --route-decor-bg: #d8eac4; --route-decor-ink: #41683b; --route-decor-shadow: #90b183;
+}
+:root[data-route-theme="nature"][data-color-mode="dark"] {
+  --route-sky: #21382f; --route-glow: #293e35; --route-hill: #385141aa;
+  --route-edge: #42684e; --route-start: #91b994; --route-middle: #6e9e77; --route-end: #588866;
+  --route-decor-bg: #385b43; --route-decor-ink: #ddf4cf; --route-decor-shadow: #284331;
+}
+:root[data-route-theme="cosmic"] {
+  --route-sky: #30304d; --route-glow: #37304e; --route-hill: #49415f99;
+  --route-edge: #6550a1; --route-start: #b2a0e4; --route-middle: #9b83d7; --route-end: #8e76c9;
+  --route-decoration-a: "✦"; --route-decoration-b: "✧";
+  --route-decor-bg: #4d406d; --route-decor-ink: #f5c878; --route-decor-shadow: #262139;
+}
+:root[data-route-theme="cosmic"][data-color-mode="dark"] {
+  --route-sky: #19172b; --route-glow: #27213d; --route-hill: #302a48cc;
+  --route-edge: #543b95; --route-start: #b0a0e4; --route-middle: #8668c9; --route-end: #7454b0;
+}
+body.student-active #route-view .route-map-scroll {
+  background: radial-gradient(ellipse at 5% 18%,var(--route-hill) 0 11%,transparent 35%),
+              radial-gradient(ellipse at 96% 75%,var(--route-hill) 0 10%,transparent 38%),
+              radial-gradient(ellipse at 50% 48%,var(--route-glow),var(--route-sky) 75%);
+}
+#app .route-path-base { stroke: var(--route-edge); }
+#sigma-road-gradient stop:nth-child(1) { stop-color: var(--route-start); }
+#sigma-road-gradient stop:nth-child(2) { stop-color: var(--route-middle); }
+#sigma-road-gradient stop:nth-child(3) { stop-color: var(--route-end); }
+#app .route-path-list::before,
+#app .route-path-list::after {
+  background: var(--route-decor-bg); color: var(--route-decor-ink);
+  border-color: var(--route-decor-shadow); box-shadow: 0 5px 0 var(--route-decor-shadow);
+}
+#app .route-path-list::before { content: var(--route-decoration-a); }
+#app .route-path-list::after { content: var(--route-decoration-b); }
+
+/* Decorative scenery follows the existing scrollable track, behind every node.
+   It changes with the selected scenario without altering track geometry. */
+:root { --route-scenery: url("art/sigma.svg"); }
+:root[data-route-theme="nature"] { --route-scenery: url("art/nature.svg"); }
+:root[data-route-theme="cosmic"] { --route-scenery: url("art/cosmic.svg"); }
+body.student-active #route-view .route-map-scroll {
+  background-image: var(--route-scenery),
+    radial-gradient(ellipse at 50% 48%, var(--route-glow), var(--route-sky) 75%);
+  background-position: center top, center;
+  background-size: 100% auto, cover;
+  background-repeat: repeat-y, no-repeat;
+  background-attachment: local, scroll;
+  background-color: var(--route-sky);
+}

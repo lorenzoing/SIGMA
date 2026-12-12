@@ -138,6 +138,12 @@ test('Guarda como pendiente, incluso sin conexión, y conserva el UUID y los dat
     const db = localDatabase();
     const remote = remoteDatabase();
     const attempt = makeAttempt();
+    Object.assign(attempt.responses[1], {
+        questionVersion: 1, bankId: 'fixture-demo', bankVersion: 2, variantId: 'fixture-24',
+        parameters: { total: 24 }, questionSnapshot: {
+            type: 'numeric', prompt: 'Pregunta sintética', answer: 3.25, tolerance: 0, feedback: 'Explicación sintética',
+        },
+    });
     const saved = await saveAttempt(db, attempt);
     assert.equal(saved.syncStatus, 'pending');
     assert.deepEqual(await sync(db, remote, false), { attempts: [saved], status: 'offline', retry: false });

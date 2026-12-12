@@ -1,0 +1,32 @@
+[
+  {
+    "id": "pil-m1",
+    "title": "Comparar ofertas y explicar un descuento",
+    "description": "Elegir entre dos ofertas usando precios finales y una justificación.",
+    "status": "draft"
+  },
+  {
+    "id": "pil-m2",
+    "title": "Resolver una ecuación y comprobar una solución",
+    "description": "Resolver y comprobar una ecuación, identificando procedimientos inválidos.",
+    "status": "draft"
+  },
+  {
+    "id": "pil-m3",
+    "title": "Relacionar una regla, una tabla y un recorrido",
+    "description": "Relacionar reglas, tablas y tasas para predecir e interpretar cantidades.",
+    "status": "draft"
+  },
+  {
+    "id": "pil-m4",
+    "title": "Decidir cuándo calcular área o perímetro",
+    "description": "Elegir magnitud, calcular y comparar diseños con unidades correctas.",
+    "status": "draft"
+  },
+  {
+    "id": "pil-m5",
+    "title": "Interpretar datos y valorar una afirmación sobre el azar",
+    "description": "Interpretar media y probabilidad, argumentando con evidencia.",
+    "status": "draft"
+  }
+]

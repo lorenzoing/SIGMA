@@ -1,0 +1,107 @@
+/* Route details remain in the map, independently of the contextual panel. */
+#app .route-node-number { font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 850; font-variant-numeric: tabular-nums; text-shadow: 0 1px 2px #25194530; }
+#app .route-level.locked .route-node { color: #52495f; }
+#app .route-map > .route-bubble {
+  position: absolute; inset: auto; transform: none; z-index: 30;
+  max-width: calc(100% - 16px); padding: 1rem; border: 1px solid var(--line);
+  border-radius: 1rem; box-shadow: 0 8px 28px #24194336;
+  background: var(--white); color: var(--ink); animation: none;
+}
+#app .route-map > .route-bubble::before {
+  content: ""; position: absolute; width: 14px; height: 14px;
+  background: inherit; border: 1px solid var(--line); transform: rotate(45deg);
+}
+#app .route-bubble[data-side="right"]::before { left: -8px; top: calc(var(--bubble-y) - 7px); border-right: 0; border-top: 0; }
+#app .route-bubble[data-side="left"]::before { right: -8px; top: calc(var(--bubble-y) - 7px); border-left: 0; border-bottom: 0; }
+#app .route-bubble[data-side="above"]::before { bottom: -8px; left: calc(var(--bubble-x) - 7px); border-left: 0; border-top: 0; }
+#app .route-bubble[data-side="below"]::before { top: -8px; left: calc(var(--bubble-x) - 7px); border-right: 0; border-bottom: 0; }
+#app .route-map > .route-bubble .route-start { font-weight: 750; }
+#route-detail:empty { display: none; }
+
+/* One question, fixed action area and a challenge-wide reference. */
+body.student-active #challenge-view.challenge-screen { position: relative; grid-template-columns: minmax(0,1fr); }
+body.student-active #challenge-view:has(.challenge-guide:not([hidden])) { grid-template-columns: minmax(0,1fr) minmax(15rem,19rem); }
+body.student-active .challenge-progress-row, body.student-active .challenge-footer { grid-column: 1 / -1; background: var(--white); }
+body.student-active .challenge-scroll { grid-column: 1; grid-row: 2; padding: clamp(.75rem,3vw,2rem); scrollbar-gutter: auto; }
+body.student-active .challenge-canvas { width: min(100%,44rem); }
+body.student-active #challenge-view .challenge-guide {
+  position: relative; inset: auto; grid-column: 2; grid-row: 2; z-index: 2;
+  width: auto; min-width: 0; min-height: 0; max-height: none; margin: 1rem 1rem 1rem 0;
+  padding: 1rem; border: 1px solid var(--line); border-radius: 1rem;
+  background: var(--white); color: var(--ink); overflow-y: auto; overflow-x: hidden;
+}
+.guide-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; color: var(--theme-accent); }
+.challenge-guide h2 { margin: .8rem 0 1rem; font-size: 1.15rem; }
+.guide-topic { padding-block: .8rem; border-top: 1px solid var(--line); }
+.guide-topic h3 { margin: 0 0 .35rem; font-size: .9rem; }
+.guide-topic p { margin: 0; font-size: .85rem; line-height: 1.5; color: var(--muted); }
+.guide-toggle, .guide-close { display: none; }
+body.student-active .challenge-canvas .question { font-size: clamp(1.25rem,2.1vw,1.85rem); line-height: 1.4; letter-spacing: -.025em; margin: 0 0 1.2rem; }
+body.student-active .challenge-canvas .options { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; }
+.challenge-canvas .option { position: relative; min-height: 3.8rem; padding: .8rem; border: 2px solid var(--line); background: var(--white); border-radius: .9rem; box-shadow: 0 3px 0 var(--line); font-weight: 650; }
+.challenge-canvas .option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.challenge-canvas .option:has(input:focus-visible) { outline: 3px solid var(--theme-focus); outline-offset: 2px; }
+.option-letter { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: .45rem; background: var(--bg); color: var(--muted); flex: none; }
+.challenge-canvas .option:has(input:checked) .option-letter { background: var(--primary); color: white; }
+.challenge-canvas .option.answer-correct { border-color: var(--teal); background: var(--mint); }
+.challenge-canvas .option.answer-incorrect { border-color: var(--red); background: var(--white); }
+body.student-active .challenge-footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: min(100%, 65rem); }
+body.student-active .challenge-footer .challenge-actions { align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: .8rem; }
+.challenge-instruction { margin: 0; color: var(--muted); font-size: .85rem; }
+body.student-active .challenge-footer .feedback { flex: 1; min-width: 0; margin: 0; border: 0; padding: .25rem .5rem; background: transparent; }
+body.student-active .challenge-footer:has(.feedback:not(.incorrect)) { background: var(--mint); }
+body.student-active .challenge-footer:has(.feedback.incorrect) { background: #fff2dc; }
+:root[data-color-mode="dark"] body.student-active .challenge-footer:has(.feedback.incorrect) { background: #47341d; }
+body.student-active .challenge-footer .feedback p { font-size: .85rem; line-height: 1.4; }
+body.student-active .challenge-footer .primary { flex: none; }
+@media (max-width: 900px) {
+  body.student-active #challenge-view:has(.challenge-guide:not([hidden])) { grid-template-columns: minmax(0,1fr); }
+  body.student-active .challenge-progress-row:has(.guide-toggle:not([hidden])) { grid-template-columns: minmax(0,1fr) auto auto; }
+  .guide-toggle:not([hidden]), .guide-close { display: inline-flex; align-items: center; min-height: 44px; }
+  body.student-active #challenge-view .challenge-guide { display: none; }
+  body.student-active #challenge-view .challenge-guide.guide-open:not([hidden]) {
+    display: block; position: absolute; grid-column: auto; grid-row: auto; inset: .5rem; margin: 0; z-index: 31; box-shadow: 0 0 0 100vmax #1b142b66;
+  }
+}
+@media (max-width: 600px) {
+  body.student-active .challenge-canvas .options { grid-template-columns: 1fr; gap: .6rem; }
+  body.student-active .challenge-footer-inner, body.student-active .challenge-footer .challenge-actions { flex-direction: column; align-items: stretch; gap: .45rem; }
+  body.student-active .challenge-footer .primary { width: 100%; }
+  body.student-active .challenge-footer .feedback { padding: .15rem; }
+  .challenge-instruction { display: none; }
+}
+
+.challenge-chart { display: flex; align-items: end; justify-content: center; gap: 1rem; margin: 0 0 1rem; padding: .25rem .5rem .5rem; border-bottom: 1px solid var(--line); }
+.challenge-bar-group { display: flex; flex-direction: column; align-items: center; gap: .25rem; flex: 1; max-width: 6rem; font-size: .75rem; color: var(--muted); }
+.challenge-bar-group strong { color: var(--ink); }
+.challenge-bar { display: block; width: min(65%,3.25rem); border-radius: .45rem .45rem 0 0; background: #a58bd8; }
+
+/* Equal visual emphasis: prices and percentage data, without calculated answers. */
+.challenge-offers { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:.5rem 0 1rem; }
+.challenge-offer { display:grid;justify-items:center;gap:.35rem;padding:.85rem .4rem;border:1px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);min-width:0; }
+.offer-name { font-size:.8rem;color:var(--muted);font-weight:650; }
+.offer-price { font-size:clamp(1rem,3vw,1.55rem);font-variant-numeric:tabular-nums; }
+.offer-discount { font-size:1rem;font-weight:750;padding:.24rem .65rem;background:var(--lavender);color:var(--theme-accent);border-radius:8px; }
+
+/* Equation diagram: both members receive equal visual emphasis. */
+.equation-visual { display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.8rem;margin:.5rem 0 1rem; }
+.equation-side { display:grid;place-items:center;min-height:64px;padding:.6rem .25rem;border:1px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font-weight:750;font-size:clamp(1.2rem,4vw,2rem);font-variant-numeric:tabular-nums; }
+.equation-equals { font-size:1.7rem;color:var(--theme-accent); }
+
+/* Actual input/output values, without highlighting the answer. */
+.function-table { width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px;margin:.5rem 0 1rem;color:var(--ink); }
+.function-table caption { font-weight:650;font-size:.8rem;color:var(--muted);margin-bottom:.3rem; }
+.function-table th,.function-table td { padding:.6rem .2rem;border-radius:8px;text-align:center;font-variant-numeric:tabular-nums;background:var(--white);border:1px solid var(--line); }
+.function-table th { background:var(--lavender);color:var(--theme-accent); }
+
+/* Geometry: dimensions only; compact and responsive. */
+.geometry-visual { margin:.25rem auto .8rem;width:min(100%,24rem); }
+.geometry-visual svg { display:block;width:100%;height:auto;max-height:150px; }
+.geometry-visual .geometry-shape { fill:var(--lavender);stroke:var(--theme-accent);stroke-width:2; }
+.geometry-visual .geometry-altitude { fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:4 3; }
+.geometry-visual text { fill:var(--ink);font-size:12px;font-weight:650; }
+
+/* Keep the observed points aligned to a shared baseline. */
+.statistics-chart { gap:clamp(.2rem,2vw,1rem); }
+.statistics-chart .challenge-bar-group { min-width:0;text-align:center; }
+.statistics-chart .challenge-bar { background:var(--theme-accent); }
