@@ -28,22 +28,35 @@ serve(async (req, body, reply) => {
         const state = await service.rpc('sigma_auth_service', { p_id: requestId, p_claim: claim });
         if (state.error || !state.data) return pending(state.error?.code === '42501' ? 403 : 503);
         if (state.data.complete) return reply(200, { complete: true, request_id: requestId,
-            ...(operation === 'create' && body.mode !== 'demo' ? { email_confirmation: 'unknown' } : {}) });
+            ...(operation === 'create' && body.mode === 'staff' ? { email_confirmation: 'unknown' } : {}) });
         if (state.data.busy) return pending(409);
+        let isStudent = false;
+        if (state.data.operation === 'reset') {
+            const { data: student, error } = await service.from('students')
+                .select('id').eq('id', state.data.target).maybeSingle();
+            if (error) return pending();
+            isStudent = Boolean(student);
+        }
         if (!state.data.applied) {
             if (state.data.operation === 'create') {
-                await service.auth.admin.createUser({ email: state.data.email, password, email_confirm: state.data.mode === 'demo',
+                await service.auth.admin.createUser({ email: state.data.email, password, email_confirm: state.data.mode !== 'staff',
                     app_metadata: { sigma_create_request: requestId, sigma_password_pending: requestId } });
             } else {
-                await service.auth.admin.updateUserById(state.data.target, {
-                    password, app_metadata: { sigma_reset_request: requestId, sigma_password_pending: requestId },
+                const updated = await service.auth.admin.updateUserById(state.data.target, {
+                    password, ...(isStudent ? { email_confirm: true } : {}),
+                    app_metadata: { sigma_reset_request: requestId, sigma_password_pending: requestId },
                 });
+                if (updated.error) return pending();
             }
             // Auth can commit even when its response is lost. The durable marker is authoritative.
         }
+        if (state.data.operation === 'reset' && state.data.applied && isStudent) {
+            const confirmed = await service.auth.admin.updateUserById(state.data.target, { email_confirm: true });
+            if (confirmed.error) return pending();
+        }
         const confirmation = await service.rpc('sigma_auth_service', { p_id: requestId, p_claim: claim, p_finish: true });
         if (confirmation.error || !confirmation.data?.complete) return pending(confirmation.error?.code === '42501' ? 403 : 503);
-        const needsConfirmation = state.data.operation === 'create' && state.data.mode !== 'demo';
+        const needsConfirmation = state.data.operation === 'create' && state.data.mode === 'staff';
         let emailConfirmation = 'pending_delivery';
         if (needsConfirmation) {
             try {
